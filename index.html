@@ -44,16 +44,39 @@ h1,h2,h3,h4{font-family:var(--disp); letter-spacing:-.02em;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:10px;}
 
-/* ===== BACKGROUND CANVAS ===== */
-#bgCanvas{position:fixed; inset:0; z-index:0; width:100%; height:100%; pointer-events:none;}
-.bg-fade{
+/* ===== BACKGROUND SYSTEM =====
+   Base solid color + a stack of fixed full-viewport tint layers, one per section,
+   crossfaded via opacity (cheap, GPU-composited — no blur, no per-frame JS cost). */
+body{background:var(--bg);}
+.tint-stack{position:fixed; inset:0; z-index:0; pointer-events:none;}
+.tint{
+  position:absolute; inset:0; opacity:0; transition:opacity 1.1s ease;
+  background:
+    radial-gradient(ellipse 1100px 750px at var(--tx,50%) var(--ty,-10%), var(--tc1), transparent 62%),
+    radial-gradient(ellipse 900px 700px at var(--tx2,100%) var(--ty2,100%), var(--tc2), transparent 55%);
+}
+.tint.active{opacity:1;}
+#tint-hero{--tc1:rgba(76,139,255,.22); --tc2:rgba(167,139,250,.12); --tx:50%; --ty:-10%; --tx2:100%; --ty2:20%;}
+#tint-about{--tc1:rgba(34,211,238,.16); --tc2:rgba(76,139,255,.12); --tx:10%; --ty:0%; --tx2:90%; --ty2:80%;}
+#tint-research{--tc1:rgba(167,139,250,.20); --tc2:rgba(34,211,238,.10); --tx:85%; --ty:-5%; --tx2:5%; --ty2:90%;}
+#tint-experience{--tc1:rgba(76,139,255,.18); --tc2:rgba(52,211,153,.10); --tx:15%; --ty:-10%; --tx2:95%; --ty2:70%;}
+#tint-publications{--tc1:rgba(34,211,238,.18); --tc2:rgba(167,139,250,.12); --tx:90%; --ty:0%; --tx2:0%; --ty2:100%;}
+#tint-awards{--tc1:rgba(251,191,36,.14); --tc2:rgba(76,139,255,.10); --tx:20%; --ty:-10%; --tx2:100%; --ty2:80%;}
+#tint-contact{--tc1:rgba(167,139,250,.22); --tc2:rgba(34,211,238,.14); --tx:50%; --ty:0%; --tx2:50%; --ty2:100%;}
+[data-theme="light"] .tint{opacity:0;}
+[data-theme="light"] .tint.active{opacity:.55;}
+
+.vignette{
   position:fixed; inset:0; z-index:1; pointer-events:none;
-  background:radial-gradient(ellipse 900px 600px at 50% -10%, var(--accent-soft), transparent 60%),
-             linear-gradient(180deg, transparent 0%, var(--bg) 92%);
+  background:linear-gradient(180deg, transparent 0%, transparent 80%, var(--bg) 100%);
 }
 .grain{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.025; mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+/* ===== HERO BACKGROUND CANVAS (confined to hero only, not full page) ===== */
+.hero{overflow:hidden;}
+#bgCanvas{position:absolute; top:0; left:0; z-index:0; pointer-events:none; width:100%; height:100%;}
 
 /* ===== SCROLL PROGRESS ===== */
 #progress{position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); z-index:200; width:0%; transition:width .1s linear;}
@@ -98,6 +121,11 @@ nav.navbar{
 
 /* ===== HERO ===== */
 .hero{padding:100px 0 70px; position:relative;}
+.hero::before{
+  content:''; position:absolute; top:-20%; right:-10%; width:60vw; height:60vw; max-width:900px; max-height:900px;
+  background:conic-gradient(from 0deg, transparent 0deg, rgba(76,139,255,.18) 25deg, transparent 60deg, transparent 360deg);
+  border-radius:50%; animation:spin 9s linear infinite; pointer-events:none; z-index:0; opacity:.8;
+}
 .eyebrow{
   display:inline-flex; align-items:center; gap:9px; font-family:var(--mono); font-size:12px;
   color:var(--accent-2); background:var(--card); padding:7px 14px; border-radius:999px; margin-bottom:28px;
@@ -176,8 +204,14 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .section-sub{color:var(--text-dim); margin-top:12px; font-size:16px;}
 
 /* reveal */
-.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
-.reveal.show{opacity:1; transform:translateY(0);}
+.reveal{opacity:0; transform:translateY(34px) scale(.985); transition:opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);}
+.reveal.show{opacity:1; transform:translateY(0) scale(1);}
+.awards-grid .award-card:nth-child(1){transition-delay:.02s;} .awards-grid .award-card:nth-child(2){transition-delay:.05s;}
+.awards-grid .award-card:nth-child(3){transition-delay:.08s;} .awards-grid .award-card:nth-child(4){transition-delay:.11s;}
+.awards-grid .award-card:nth-child(5){transition-delay:.14s;} .awards-grid .award-card:nth-child(6){transition-delay:.17s;}
+.awards-grid .award-card:nth-child(7){transition-delay:.20s;} .awards-grid .award-card:nth-child(8){transition-delay:.23s;}
+.awards-grid .award-card:nth-child(9){transition-delay:.26s;} .awards-grid .award-card:nth-child(10){transition-delay:.29s;}
+.awards-grid .award-card:nth-child(11){transition-delay:.32s;}
 
 /* ===== ABOUT ===== */
 .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
@@ -189,7 +223,8 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
   border:1px solid var(--border); color:var(--text-dim); transition:.2s;
 }
 .chip:hover{border-color:var(--accent); color:var(--text);}
-.glass{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); backdrop-filter:blur(10px);}
+.glass{background:var(--card-solid); border:1px solid var(--border); border-radius:var(--radius);}
+[data-theme="dark"] .glass, :root:not([data-theme="light"]) .glass{background:color-mix(in srgb, var(--card-solid) 55%, transparent);}
 .side-card{padding:26px;}
 .side-card h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-dim); margin-bottom:16px; font-family:var(--mono);}
 .side-row{display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:11px 0; border-bottom:1px solid var(--border);}
@@ -314,8 +349,16 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
 </head>
 <body>
 
-<canvas id="bgCanvas"></canvas>
-<div class="bg-fade"></div>
+<div class="tint-stack">
+  <div class="tint active" id="tint-hero"></div>
+  <div class="tint" id="tint-about"></div>
+  <div class="tint" id="tint-research"></div>
+  <div class="tint" id="tint-experience"></div>
+  <div class="tint" id="tint-publications"></div>
+  <div class="tint" id="tint-awards"></div>
+  <div class="tint" id="tint-contact"></div>
+</div>
+<div class="vignette"></div>
 <div class="grain"></div>
 <div id="progress"></div>
 
@@ -339,7 +382,8 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
 
 <main id="top">
   <!-- ================= HERO ================= -->
-  <section class="hero">
+  <section class="hero" id="hero">
+    <canvas id="bgCanvas"></canvas>
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow reveal show"><span class="pulse-dot"></span> OPEN TO RF DESIGN &amp; ANTENNA ROLES</span>
@@ -553,13 +597,13 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <div>
         <div class="subhead">Project Grants</div>
         <div class="grant-grid" style="grid-template-columns:1fr; margin-top:0;">
-          <div class="glass grant-card">
+          <div class="glass grant-card reveal">
             <div class="grant-title">Design &amp; Development of Millimeter Wave Radio</div>
             <div class="grant-meta">IIIT Delhi · Co-PI (PI: Dr. Shobha Sundar Ram) · 2022–2023</div>
             <div class="grant-amount">₹7,00,000</div>
             <span class="grant-status">✓ Completed</span>
           </div>
-          <div class="glass grant-card">
+          <div class="glass grant-card reveal">
             <div class="grant-title">Radio Frequency Energy Harvesting</div>
             <div class="grant-meta">DSIR, Government of India · Principal Investigator · 2022–2024</div>
             <div class="grant-amount">₹1,65,000</div>
@@ -698,17 +742,17 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <h2>Honors &amp; awards</h2>
     </div>
     <div class="awards-grid">
-      <div class="glass award-card"><span><span class="trophy">🏆</span>IEEE MTT-S Chapter Chair Travel Grant</span><span class="y">2026</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>COMSNETS Best Demo Paper Award</span><span class="y">2026</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>COMSNETS Best Demo Paper Award</span><span class="y">2025</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>RIISE Best Demo Award</span><span class="y">2025</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>RIISE Best Research Shark Tank Award</span><span class="y">2025</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>IIITD Distinguished Teaching Assistant Award</span><span class="y">2025</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>TCS Research Scholar Program Award</span><span class="y">2024</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>Qualcomm Innovation Fellowship Award</span><span class="y">2024</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>Second Runner-Up, RIISE Best Demo Award</span><span class="y">2023</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>Gold Medal — 1st position, ECE Dept., B.Tech</span><span class="y">2022</span></div>
-      <div class="glass award-card"><span><span class="trophy">🏆</span>Best Paper Award, Open House, IIT Jodhpur</span><span class="y">2022</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>IEEE MTT-S Chapter Chair Travel Grant</span><span class="y">2026</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>COMSNETS Best Demo Paper Award</span><span class="y">2026</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>COMSNETS Best Demo Paper Award</span><span class="y">2025</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>RIISE Best Demo Award</span><span class="y">2025</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>RIISE Best Research Shark Tank Award</span><span class="y">2025</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>IIITD Distinguished Teaching Assistant Award</span><span class="y">2025</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>TCS Research Scholar Program Award</span><span class="y">2024</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>Qualcomm Innovation Fellowship Award</span><span class="y">2024</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>Second Runner-Up, RIISE Best Demo Award</span><span class="y">2023</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>Gold Medal — 1st position, ECE Dept., B.Tech</span><span class="y">2022</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>Best Paper Award, Open House, IIT Jodhpur</span><span class="y">2022</span></div>
     </div>
   </section>
 
@@ -753,28 +797,42 @@ themeToggle.addEventListener('click', () => {
   themeToggle.textContent = cur === 'dark' ? '☀️' : '🌙';
 });
 
-/* ---------- SCROLL PROGRESS ---------- */
+/* ---------- SCROLL (rAF-throttled: progress bar, back-to-top, hero parallax) ---------- */
 const progress = document.getElementById('progress');
-window.addEventListener('scroll', () => {
+const toTopBtn = document.getElementById('toTop');
+const heroPhoto = document.querySelector('.hero-photo-wrap');
+let ticking = false;
+function onScrollFrame(){
   const h = document.documentElement;
   const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
   progress.style.width = pct + '%';
-  document.getElementById('toTop').classList.toggle('show', h.scrollTop > 500);
+  toTopBtn.classList.toggle('show', h.scrollTop > 500);
+  if(heroPhoto && h.scrollTop < window.innerHeight){
+    heroPhoto.style.transform = 'translateY(' + (h.scrollTop * 0.12) + 'px)';
+  }
+  ticking = false;
+}
+window.addEventListener('scroll', () => {
+  if(!ticking){ requestAnimationFrame(onScrollFrame); ticking = true; }
 }, {passive:true});
-document.getElementById('toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+toTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
-/* ---------- ACTIVE NAV ---------- */
-const sections = document.querySelectorAll('main section[id], main > .hero');
+/* ---------- ACTIVE NAV + SECTION BACKGROUND TINT ---------- */
 const navLinks = document.querySelectorAll('.navlinks a');
 const navObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if(e.isIntersecting){
       const id = e.target.id;
       navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      const tint = document.getElementById('tint-' + id);
+      if(tint){
+        document.querySelectorAll('.tint').forEach(t => t.classList.remove('active'));
+        tint.classList.add('active');
+      }
     }
   });
 }, {rootMargin:'-40% 0px -50% 0px'});
-document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+document.querySelectorAll('main section[id]').forEach(s => navObserver.observe(s));
 
 /* ---------- REVEAL ---------- */
 const io = new IntersectionObserver((entries)=>{
@@ -831,85 +889,80 @@ for(let i=0;i<28;i++){
   strip.appendChild(bar);
 }
 
-/* ---------- CANVAS: SIGNAL / NETWORK BACKGROUND ---------- */
+/* ---------- CANVAS: SIGNAL / NETWORK BACKGROUND (confined to hero, paused off-screen) ---------- */
 const canvas = document.getElementById('bgCanvas');
 const ctx = canvas.getContext('2d');
-let W, H, particles = [];
+const heroEl = document.getElementById('hero');
+let W, H, particles = [], rafId = null, running = false;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NUM = reduceMotion ? 0 : (window.innerWidth < 700 ? 34 : 60);
+const NUM = reduceMotion ? 0 : (window.innerWidth < 700 ? 20 : 38);
 
 function resize(){
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = Math.max(window.innerHeight, document.body.scrollHeight) ;
-  H = Math.min(H, window.innerHeight * 2.2); // cap for perf
+  const rect = heroEl.getBoundingClientRect();
+  W = canvas.width = Math.round(rect.width);
+  H = canvas.height = Math.round(rect.height);
 }
-resize();
-window.addEventListener('resize', resize);
 
 function isDark(){ return root.getAttribute('data-theme') !== 'light'; }
 
 class P{
   constructor(){
-    this.x = Math.random()*W; this.y = Math.random()*H*0.6;
-    this.vx = (Math.random()-.5)*0.25; this.vy = (Math.random()-.5)*0.25;
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.vx = (Math.random()-.5)*0.22; this.vy = (Math.random()-.5)*0.22;
     this.r = 1 + Math.random()*1.6;
   }
   step(){
     this.x += this.vx; this.y += this.vy;
     if(this.x < 0 || this.x > W) this.vx *= -1;
-    if(this.y < 0 || this.y > H*0.65) this.vy *= -1;
+    if(this.y < 0 || this.y > H) this.vy *= -1;
   }
 }
-for(let i=0;i<NUM;i++) particles.push(new P());
+function seed(){ particles = []; for(let i=0;i<NUM;i++) particles.push(new P()); }
 
-let radarAngle = 0;
 function draw(){
   ctx.clearRect(0,0,W,H);
   const dark = isDark();
   const lineColor = dark ? 'rgba(120,160,255,' : 'rgba(60,100,220,';
   const dotColor = dark ? 'rgba(140,190,255,' : 'rgba(60,110,230,';
 
-  // radar sweep near hero
-  const cx = W*0.82, cy = H*0.06, radius = Math.min(W,H)*0.5;
-  const grad = ctx.createConicGradient ? ctx.createConicGradient(radarAngle, cx, cy) : null;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, radius, 0, Math.PI*2);
-  ctx.clip();
-  if(grad){
-    grad.addColorStop(0, dark ? 'rgba(76,139,255,0.16)' : 'rgba(36,82,232,0.10)');
-    grad.addColorStop(0.06, 'rgba(0,0,0,0)');
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(cx-radius, cy-radius, radius*2, radius*2);
-  }
-  ctx.restore();
-  radarAngle += 0.006;
-
-  // particles + connections
   for(let i=0;i<particles.length;i++){
     const a = particles[i];
     a.step();
     for(let j=i+1;j<particles.length;j++){
       const b = particles[j];
       const dx = a.x-b.x, dy = a.y-b.y;
-      const dist = Math.sqrt(dx*dx+dy*dy);
-      if(dist < 150){
-        ctx.strokeStyle = lineColor + (0.14 * (1-dist/150)) + ')';
+      const dist2 = dx*dx+dy*dy;
+      if(dist2 < 22500){ // 150px
+        const dist = Math.sqrt(dist2);
+        ctx.strokeStyle = lineColor + (0.16 * (1-dist/150)) + ')';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
         ctx.stroke();
       }
     }
-    ctx.fillStyle = dotColor + '0.55)';
+    ctx.fillStyle = dotColor + '0.6)';
     ctx.beginPath();
     ctx.arc(a.x, a.y, a.r, 0, Math.PI*2);
     ctx.fill();
   }
-  requestAnimationFrame(draw);
+  rafId = requestAnimationFrame(draw);
 }
-if(!reduceMotion) requestAnimationFrame(draw);
+function start(){ if(!running && !reduceMotion){ running = true; rafId = requestAnimationFrame(draw); } }
+function stop(){ running = false; if(rafId) cancelAnimationFrame(rafId); }
+
+if(!reduceMotion){
+  resize(); seed();
+  new IntersectionObserver((entries)=>{
+    entries.forEach(e=> e.isIntersecting ? start() : stop());
+  }, {threshold:0}).observe(heroEl);
+  document.addEventListener('visibilitychange', ()=>{ document.hidden ? stop() : (heroEl.getBoundingClientRect().bottom > 0 && start()); });
+  let resizeTimer;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(()=>{ resize(); seed(); }, 200);
+  });
+}
 </script>
 </body>
 </html>
