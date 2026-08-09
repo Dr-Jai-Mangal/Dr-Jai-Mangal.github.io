@@ -45,34 +45,58 @@ h1,h2,h3,h4{font-family:var(--disp); letter-spacing:-.02em;}
 ::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:10px;}
 
 /* ===== BACKGROUND SYSTEM =====
-   Base solid color + a stack of fixed full-viewport tint layers, one per section,
-   crossfaded via opacity (cheap, GPU-composited — no blur, no per-frame JS cost). */
-body{background:var(--bg);}
+   The page's BASE COLOR changes per section (body background-color transition),
+   plus a stack of strong fixed tint layers crossfaded by opacity, plus two
+   floating color orbs that drift continuously. All GPU-composited: only
+   background-color, opacity, and transform ever animate. */
+body{background-color:var(--bg); transition:background-color 1s ease, color .3s ease;}
 .tint-stack{position:fixed; inset:0; z-index:0; pointer-events:none;}
 .tint{
-  position:absolute; inset:0; opacity:0; transition:opacity 1.1s ease;
+  position:absolute; inset:0; opacity:0; transition:opacity 1s ease;
   background:
-    radial-gradient(ellipse 1100px 750px at var(--tx,50%) var(--ty,-10%), var(--tc1), transparent 62%),
-    radial-gradient(ellipse 900px 700px at var(--tx2,100%) var(--ty2,100%), var(--tc2), transparent 55%);
+    radial-gradient(ellipse 1200px 800px at var(--tx,50%) var(--ty,-10%), var(--tc1), transparent 65%),
+    radial-gradient(ellipse 1000px 800px at var(--tx2,100%) var(--ty2,100%), var(--tc2), transparent 60%);
 }
 .tint.active{opacity:1;}
-#tint-hero{--tc1:rgba(76,139,255,.22); --tc2:rgba(167,139,250,.12); --tx:50%; --ty:-10%; --tx2:100%; --ty2:20%;}
-#tint-about{--tc1:rgba(34,211,238,.16); --tc2:rgba(76,139,255,.12); --tx:10%; --ty:0%; --tx2:90%; --ty2:80%;}
-#tint-research{--tc1:rgba(167,139,250,.20); --tc2:rgba(34,211,238,.10); --tx:85%; --ty:-5%; --tx2:5%; --ty2:90%;}
-#tint-experience{--tc1:rgba(76,139,255,.18); --tc2:rgba(52,211,153,.10); --tx:15%; --ty:-10%; --tx2:95%; --ty2:70%;}
-#tint-publications{--tc1:rgba(34,211,238,.18); --tc2:rgba(167,139,250,.12); --tx:90%; --ty:0%; --tx2:0%; --ty2:100%;}
-#tint-awards{--tc1:rgba(251,191,36,.14); --tc2:rgba(76,139,255,.10); --tx:20%; --ty:-10%; --tx2:100%; --ty2:80%;}
-#tint-contact{--tc1:rgba(167,139,250,.22); --tc2:rgba(34,211,238,.14); --tx:50%; --ty:0%; --tx2:50%; --ty2:100%;}
+#tint-hero{--tc1:rgba(76,139,255,.50); --tc2:rgba(167,139,250,.30); --tx:50%; --ty:-10%; --tx2:100%; --ty2:20%;}
+#tint-about{--tc1:rgba(34,211,238,.38); --tc2:rgba(76,139,255,.26); --tx:10%; --ty:0%; --tx2:90%; --ty2:80%;}
+#tint-research{--tc1:rgba(167,139,250,.44); --tc2:rgba(34,211,238,.22); --tx:85%; --ty:-5%; --tx2:5%; --ty2:90%;}
+#tint-experience{--tc1:rgba(76,139,255,.40); --tc2:rgba(52,211,153,.24); --tx:15%; --ty:-10%; --tx2:95%; --ty2:70%;}
+#tint-publications{--tc1:rgba(34,211,238,.40); --tc2:rgba(167,139,250,.26); --tx:90%; --ty:0%; --tx2:0%; --ty2:100%;}
+#tint-awards{--tc1:rgba(251,191,36,.32); --tc2:rgba(76,139,255,.22); --tx:20%; --ty:-10%; --tx2:100%; --ty2:80%;}
+#tint-contact{--tc1:rgba(167,139,250,.48); --tc2:rgba(34,211,238,.30); --tx:50%; --ty:0%; --tx2:50%; --ty2:100%;}
 [data-theme="light"] .tint{opacity:0;}
-[data-theme="light"] .tint.active{opacity:.55;}
+[data-theme="light"] .tint.active{opacity:.45;}
+
+/* floating orbs — always moving, transform-only */
+.orb{position:fixed; z-index:0; pointer-events:none; border-radius:50%; opacity:.75; transition:background 1s ease;}
+.orb-a{
+  width:520px; height:520px; top:-140px; left:-120px;
+  background:radial-gradient(circle at 35% 35%, var(--orb1, rgba(76,139,255,.34)), transparent 70%);
+  animation:driftA 16s ease-in-out infinite alternate;
+}
+.orb-b{
+  width:620px; height:620px; bottom:-200px; right:-160px;
+  background:radial-gradient(circle at 60% 60%, var(--orb2, rgba(167,139,250,.30)), transparent 70%);
+  animation:driftB 20s ease-in-out infinite alternate;
+}
+@keyframes driftA{
+  0%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(120px,70px) scale(1.15);}
+  100%{transform:translate(40px,150px) scale(.95);}
+}
+@keyframes driftB{
+  0%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(-130px,-80px) scale(1.12);}
+  100%{transform:translate(-50px,-160px) scale(.92);}
+}
+[data-theme="light"] .orb{opacity:.4;}
 
 .vignette{
   position:fixed; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(180deg, transparent 0%, transparent 80%, var(--bg) 100%);
+  background:linear-gradient(180deg, transparent 0%, transparent 82%, rgba(0,0,0,.28) 100%);
 }
-.grain{position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.025; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+[data-theme="light"] .vignette{background:none;}
 
 /* ===== HERO BACKGROUND CANVAS (confined to hero only, not full page) ===== */
 .hero{overflow:hidden;}
@@ -85,8 +109,7 @@ body{background:var(--bg);}
 header{position:sticky; top:0; z-index:100;}
 nav.navbar{
   display:flex; align-items:center; justify-content:space-between; height:68px;
-  backdrop-filter:blur(16px) saturate(160%);
-  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  background:color-mix(in srgb, var(--bg) 90%, transparent);
   border-bottom:1px solid var(--border);
 }
 .brand{display:flex; align-items:center; gap:11px; font-family:var(--disp); font-weight:700; font-size:16px;}
@@ -204,8 +227,35 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .section-sub{color:var(--text-dim); margin-top:12px; font-size:16px;}
 
 /* reveal */
-.reveal{opacity:0; transform:translateY(34px) scale(.985); transition:opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1);}
+.reveal{opacity:0; transform:translateY(46px) scale(.97); transition:opacity .8s cubic-bezier(.16,.8,.24,1), transform .8s cubic-bezier(.16,.8,.24,1);}
 .reveal.show{opacity:1; transform:translateY(0) scale(1);}
+
+/* ===== SKILLS TICKER (continuous marquee) ===== */
+.ticker{
+  overflow:hidden; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+  padding:18px 0; position:relative; z-index:2;
+  background:color-mix(in srgb, var(--bg) 60%, transparent);
+}
+.ticker-track{
+  display:flex; gap:44px; width:max-content; white-space:nowrap;
+  animation:ticker 30s linear infinite;
+}
+.ticker span{
+  font-family:var(--mono); font-size:13px; letter-spacing:.08em; color:var(--text-dim);
+  display:inline-flex; align-items:center; gap:44px;
+}
+.ticker b{color:var(--accent-2); font-weight:500;}
+@keyframes ticker{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+.ticker:hover .ticker-track{animation-play-state:paused;}
+
+/* animated gradient underline on section headings */
+.section-head h2{position:relative; display:inline-block; padding-bottom:10px;}
+.section-head h2::after{
+  content:''; position:absolute; left:0; bottom:0; height:3px; width:64px; border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3),var(--accent));
+  background-size:300% 100%; animation:underlineFlow 4s linear infinite;
+}
+@keyframes underlineFlow{from{background-position:0% 0;} to{background-position:300% 0;}}
 .awards-grid .award-card:nth-child(1){transition-delay:.02s;} .awards-grid .award-card:nth-child(2){transition-delay:.05s;}
 .awards-grid .award-card:nth-child(3){transition-delay:.08s;} .awards-grid .award-card:nth-child(4){transition-delay:.11s;}
 .awards-grid .award-card:nth-child(5){transition-delay:.14s;} .awards-grid .award-card:nth-child(6){transition-delay:.17s;}
@@ -358,8 +408,9 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
   <div class="tint" id="tint-awards"></div>
   <div class="tint" id="tint-contact"></div>
 </div>
+<div class="orb orb-a" id="orbA"></div>
+<div class="orb orb-b" id="orbB"></div>
 <div class="vignette"></div>
-<div class="grain"></div>
 <div id="progress"></div>
 
 <header>
@@ -417,6 +468,11 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       </div>
     </div>
   </section>
+
+  <!-- ================= SKILLS TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
 
   <!-- ================= ABOUT ================= -->
   <section id="about" class="wrap reveal">
@@ -795,6 +851,7 @@ themeToggle.addEventListener('click', () => {
   root.setAttribute('data-theme', cur);
   localStorage.setItem('theme', cur);
   themeToggle.textContent = cur === 'dark' ? '☀️' : '🌙';
+  if(cur === 'light') document.body.style.backgroundColor = '';
 });
 
 /* ---------- SCROLL (rAF-throttled: progress bar, back-to-top, hero parallax) ---------- */
@@ -817,8 +874,30 @@ window.addEventListener('scroll', () => {
 }, {passive:true});
 toTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
-/* ---------- ACTIVE NAV + SECTION BACKGROUND TINT ---------- */
+/* ---------- ACTIVE NAV + SECTION BACKGROUND (base color + tint + orb colors) ---------- */
 const navLinks = document.querySelectorAll('.navlinks a');
+const orbA = document.getElementById('orbA'), orbB = document.getElementById('orbB');
+/* each section gets its own page base color + orb colors — the whole page visibly changes hue */
+const sectionTheme = {
+  hero:        {bg:'#070b16', o1:'rgba(76,139,255,.38)',  o2:'rgba(167,139,250,.32)'},
+  about:       {bg:'#04161c', o1:'rgba(34,211,238,.34)',  o2:'rgba(76,139,255,.28)'},
+  research:    {bg:'#100a1e', o1:'rgba(167,139,250,.38)', o2:'rgba(34,211,238,.26)'},
+  experience:  {bg:'#061224', o1:'rgba(76,139,255,.36)',  o2:'rgba(52,211,153,.26)'},
+  publications:{bg:'#041a20', o1:'rgba(34,211,238,.36)',  o2:'rgba(167,139,250,.28)'},
+  awards:      {bg:'#171106', o1:'rgba(251,191,36,.30)',  o2:'rgba(76,139,255,.24)'},
+  contact:     {bg:'#120c22', o1:'rgba(167,139,250,.40)', o2:'rgba(34,211,238,.30)'}
+};
+function applySectionTheme(id){
+  const t = sectionTheme[id];
+  if(!t) return;
+  if(root.getAttribute('data-theme') !== 'light'){
+    document.body.style.backgroundColor = t.bg;
+  }
+  orbA.style.setProperty('--orb1', t.o1);
+  orbB.style.setProperty('--orb2', t.o2);
+  orbA.style.background = 'radial-gradient(circle at 35% 35%, ' + t.o1 + ', transparent 70%)';
+  orbB.style.background = 'radial-gradient(circle at 60% 60%, ' + t.o2 + ', transparent 70%)';
+}
 const navObserver = new IntersectionObserver((entries) => {
   entries.forEach(e => {
     if(e.isIntersecting){
@@ -829,10 +908,20 @@ const navObserver = new IntersectionObserver((entries) => {
         document.querySelectorAll('.tint').forEach(t => t.classList.remove('active'));
         tint.classList.add('active');
       }
+      applySectionTheme(id);
     }
   });
 }, {rootMargin:'-40% 0px -50% 0px'});
 document.querySelectorAll('main section[id]').forEach(s => navObserver.observe(s));
+applySectionTheme('hero');
+
+/* ---------- SKILLS TICKER ---------- */
+const tickerItems = ['Ansys HFSS','CST Studio Suite','Keysight ADS','Altium Designer','Zynq UltraScale+ RFSoC','Vivado / Vitis','MATLAB / Simulink','Python','GNU Radio','Millimeter Wave FR2/FR3','ISAC','Radar Signal Processing','Antenna Design','Over-the-Air Validation','IEEE 802.11ad','PCB Design'];
+const track = document.getElementById('tickerTrack');
+if(track){
+  const seq = tickerItems.map(t=>'<span><b>◆</b> '+t+'</span>').join('');
+  track.innerHTML = seq + seq; /* duplicate for seamless -50% loop */
+}
 
 /* ---------- REVEAL ---------- */
 const io = new IntersectionObserver((entries)=>{
