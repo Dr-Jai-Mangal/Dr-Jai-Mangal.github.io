@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jai Mangal — RF &amp; Antenna Systems Researcher</title>
+<meta name="description" content="Jai Mangal — RF design engineer and antenna researcher. Millimeter-wave RFSoC transceivers, antenna design, and RF hardware for aerospace &amp; defence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafa; --bg-alt:#f2f2f4; --card:#ffffff; --text:#14161a; --text-dim:#5b6069;
+  --border:#e5e6e9; --accent:#1d4ed8; --accent-2:#0891b2; --accent-soft:#eef2ff;
+  --mono:'JetBrains Mono', monospace; --sans:'Inter', -apple-system, sans-serif;
+  --radius:14px; --shadow:0 1px 2px rgba(20,22,26,.04), 0 8px 24px rgba(20,22,26,.06);
+}
+[data-theme="dark"]{
+  --bg:#0b0d10; --bg-alt:#111318; --card:#14161b; --text:#eef0f3; --text-dim:#9aa0aa;
+  --border:#23262d; --accent:#5b8def; --accent-2:#22d3ee; --accent-soft:#141d33;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans); background:var(--bg); color:var(--text);
+  line-height:1.6; transition:background .25s ease, color .25s ease;
+}
+a{color:inherit; text-decoration:none;}
+.mono{font-family:var(--mono);}
+.wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+::selection{background:var(--accent-soft); color:var(--accent);}
+
+/* NAV */
+header{
+  position:sticky; top:0; z-index:100; backdrop-filter:blur(10px);
+  background:color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom:1px solid var(--border);
+}
+nav.wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px;}
+.brand .logo{
+  width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+  display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--mono); font-weight:700; font-size:13px;
+}
+.navlinks{display:flex; align-items:center; gap:28px; font-size:14px; font-weight:500; color:var(--text-dim);}
+.navlinks a:hover{color:var(--text);}
+.navright{display:flex; align-items:center; gap:12px;}
+.btn{
+  display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:999px;
+  font-size:13.5px; font-weight:600; border:1px solid var(--border); cursor:pointer; transition:.15s ease;
+  background:var(--card); color:var(--text);
+}
+.btn:hover{border-color:var(--accent); color:var(--accent);}
+.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent);}
+.btn.primary:hover{opacity:.9; color:#fff;}
+.iconbtn{
+  width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--card);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+#navToggle{display:none;}
+@media (max-width:760px){
+  .navlinks{display:none;}
+}
+
+/* HERO */
+.hero{padding:80px 0 60px; position:relative; overflow:hidden;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12.5px;
+  color:var(--accent); background:var(--accent-soft); padding:6px 12px; border-radius:999px; margin-bottom:22px;
+  border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent-2) 25%, transparent);}
+h1.hero-title{font-size:clamp(34px,6vw,58px); font-weight:800; letter-spacing:-.02em; line-height:1.05; max-width:820px;}
+h1.hero-title .grad{
+  background:linear-gradient(100deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero-sub{margin-top:20px; font-size:18px; color:var(--text-dim); max-width:640px;}
+.hero-cta{display:flex; gap:12px; margin-top:32px; flex-wrap:wrap;}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; margin-top:56px;}
+.stat{background:var(--card); padding:22px 18px;}
+.stat .num{font-family:var(--mono); font-size:26px; font-weight:700; color:var(--accent);}
+.stat .lbl{font-size:12.5px; color:var(--text-dim); margin-top:4px;}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+section{padding:70px 0;}
+.section-head{margin-bottom:36px;}
+.kicker{font-family:var(--mono); font-size:12.5px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px;}
+h2{font-size:clamp(24px,3.2vw,32px); font-weight:800; letter-spacing:-.01em;}
+.section-sub{color:var(--text-dim); margin-top:10px; max-width:640px; font-size:15.5px;}
+
+/* ABOUT */
+.about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:start;}
+.about-grid p{color:var(--text-dim); font-size:15.5px; margin-bottom:14px;}
+.about-grid p strong{color:var(--text); font-weight:600;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+.chip{
+  font-family:var(--mono); font-size:12px; padding:6px 11px; border-radius:8px; background:var(--bg-alt);
+  border:1px solid var(--border); color:var(--text-dim);
+}
+.side-card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
+.side-card h4{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-dim); margin-bottom:14px;}
+.side-row{display:flex; justify-content:space-between; font-size:14px; padding:9px 0; border-bottom:1px solid var(--border);}
+.side-row:last-child{border-bottom:none;}
+.side-row span:first-child{color:var(--text-dim);}
+.side-row span:last-child{font-weight:600;}
+@media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+
+/* PROJECTS */
+.project{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:30px;
+  margin-bottom:22px; box-shadow:var(--shadow);
+}
+.project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+.project-tag{font-family:var(--mono); font-size:11.5px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px;}
+.project h3{font-size:20px; font-weight:700; margin-bottom:10px;}
+.project-meta{font-family:var(--mono); font-size:12px; color:var(--text-dim); white-space:nowrap;}
+.project p{color:var(--text-dim); font-size:15px; margin:10px 0 16px;}
+.project .chips{margin-top:4px;}
+.project-links{display:flex; gap:14px; margin-top:16px; font-size:13.5px; font-weight:600;}
+.project-links a{color:var(--accent);}
+.project-links a:hover{text-decoration:underline;}
+
+/* TIMELINE (experience/education) */
+.timeline{position:relative; padding-left:28px; border-left:2px solid var(--border);}
+.tl-item{position:relative; padding-bottom:30px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{
+  content:''; position:absolute; left:-34px; top:4px; width:11px; height:11px; border-radius:50%;
+  background:var(--accent); border:3px solid var(--bg);
+  box-shadow:0 0 0 2px var(--accent);
+}
+.tl-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline;}
+.tl-head h4{font-size:16.5px; font-weight:700;}
+.tl-date{font-family:var(--mono); font-size:12.5px; color:var(--accent);}
+.tl-org{color:var(--text-dim); font-size:14px; margin-top:2px;}
+.tl-item ul{margin:10px 0 0 18px; color:var(--text-dim); font-size:14.5px;}
+.tl-item li{margin-bottom:5px;}
+
+/* PUBLICATIONS */
+.pub-group{margin-bottom:26px;}
+.pub-group h4{font-family:var(--mono); font-size:13px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px;}
+.pub{
+  display:grid; grid-template-columns:56px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--border); font-size:14.5px;
+}
+.pub:last-child{border-bottom:none;}
+.pub .year{font-family:var(--mono); color:var(--text-dim); font-size:13px;}
+.pub .title{font-weight:600; color:var(--text);}
+.pub .venue{color:var(--text-dim); font-size:13.5px; margin-top:3px;}
+.pub .award{display:inline-block; margin-top:6px; font-size:11.5px; font-family:var(--mono); color:#b45309; background:#fef3c7; padding:3px 9px; border-radius:6px;}
+[data-theme="dark"] .pub .award{color:#fbbf24; background:#3a2c0a;}
+.pub a.doi{font-size:12.5px; color:var(--accent); margin-left:8px;}
+
+/* AWARDS grid */
+.awards-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+.award-card{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; font-size:14px; display:flex; justify-content:space-between; gap:10px;}
+.award-card .y{font-family:var(--mono); color:var(--accent); font-size:12.5px; white-space:nowrap;}
+@media (max-width:700px){.awards-grid{grid-template-columns:1fr;}}
+
+/* CONTACT */
+.contact-box{
+  background:linear-gradient(135deg, var(--accent-soft), transparent); border:1px solid var(--border);
+  border-radius:20px; padding:52px 40px; text-align:center;
+}
+.contact-box h2{margin-bottom:12px;}
+.contact-links{display:flex; justify-content:center; gap:14px; margin-top:26px; flex-wrap:wrap;}
+
+footer{border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--text-dim); font-size:13px;}
+
+/* scroll reveal */
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+.reveal.show{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand"><span class="logo">JM</span> Jai Mangal</a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="navright">
+      <button class="iconbtn" id="themeToggle" title="Toggle theme">🌙</button>
+      <a class="btn primary" href="Jai_Resume_PhD.pdf" download>↓ Résumé</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <span class="eyebrow"><span class="dot"></span> OPEN TO RF DESIGN &amp; ANTENNA ROLES</span>
+    <h1 class="hero-title">I build RF &amp; antenna<br> hardware for <span class="grad">edge, aerospace &amp; defence.</span></h1>
+    <p class="hero-sub">Ph.D. researcher at IIIT Delhi building millimeter-wave RFSoC transceivers for Integrated Sensing &amp; Communication — RF front-end design, antenna engineering, and FPGA-accelerated signal processing, validated over-the-air on real hardware.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#research">See the research →</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=LXbZNdgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn" href="https://www.linkedin.com/in/jaimangal/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="num">16</div><div class="lbl">peer-reviewed publications</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">funded RF hardware testbeds</div></div>
+      <div class="stat"><div class="num">₹8.65L</div><div class="lbl">research grant funding</div></div>
+      <div class="stat"><div class="num">11</div><div class="lbl">honors &amp; awards</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="wrap reveal">
+    <div class="section-head">
+      <div class="kicker">// about</div>
+      <h2>RF design engineer, antenna researcher, PhD candidate.</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Ph.D. scholar at <strong>IIIT Delhi</strong>, working at the Algorithm to Architecture (A2A) Lab on <strong>millimeter-wave Software Defined Radio for Integrated Sensing and Communication (ISAC)</strong> — building the RF front-end, antenna, and FPGA signal-processing chain for radios that sense and communicate at the same time.</p>
+        <p>My background spans <strong>RF front-end and antenna design</strong> (Ansys HFSS, CST Studio Suite, Keysight ADS, Altium Designer), <strong>RFSoC/FPGA hardware integration</strong> (Xilinx Zynq UltraScale+, Vivado, Vitis), and <strong>real-time communication and radar signal processing</strong> (MATLAB/Simulink, Python, GNU Radio). I've authored 10+ antenna design publications — UWB, WLAN, GPS, and 5G millimeter-wave patch and MIMO antennas — and delivered multiple defence-funded RF hardware projects, validated over-the-air.</p>
+        <p>I'm currently a <strong>Visiting Research Scholar at Florida International University's RF, Analog &amp; Digital (RAND) Circuits Lab</strong>, building an FR2/FR3 millimeter-wave testbed under Prof. Arjuna Madanayake.</p>
+        <div class="chips">
+          <span class="chip">RF Front-End Design</span>
+          <span class="chip">Antenna &amp; EM Design</span>
+          <span class="chip">RFSoC / Zynq UltraScale+</span>
+          <span class="chip">Millimeter Wave FR2/FR3</span>
+          <span class="chip">Radar Signal Processing</span>
+          <span class="chip">Over-the-Air Validation</span>
+        </div>
+      </div>
+      <div class="side-card">
+        <h4>Quick Facts</h4>
+        <div class="side-row"><span>Based in</span><span>New Delhi, India</span>
+        </div>
+        <div class="side-row"><span>PhD</span><span>ECE, IIIT Delhi ('22–'26)</span></div>
+        <div class="side-row"><span>B.Tech</span><span>VIT Bhopal ('18–'22)</span></div>
+        <div class="side-row"><span>CGPA (B.Tech)</span><span>9.02/10 — Gold Medalist</span></div>
+        <div class="side-row"><span>Advisors</span><span>Prof. S. S. Ram, Prof. S. Darak</span></div>
+        <div class="side-row"><span>Email</span><span><a href="mailto:jaim@iiitd.ac.in" style="color:var(--accent)">jaim@iiitd.ac.in</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH / PROJECTS -->
+  <section id="research" class="wrap reveal">
+    <div class="section-head">
+      <div class="kicker">// selected work</div>
+      <h2>Research &amp; hardware projects</h2>
+      <p class="section-sub">RF and antenna hardware, designed, integrated, and validated over-the-air.</p>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">A2A Lab, IIIT Delhi · Doctoral Research</div>
+          <h3>Millimeter-Wave RFSoC Transceiver for ISAC</h3>
+        </div>
+        <div class="project-meta">2022 — 2026</div>
+      </div>
+      <p>Designed and prototyped a millimeter-wave RFSoC-based RF transceiver for Integrated Sensing and Communication, integrating the RF front-end and antenna hardware with FPGA-accelerated signal processing on a Xilinx Zynq UltraScale+ RFSoC. Published in <em>IEEE Aerospace &amp; Electronic Systems Magazine</em> (2025) and under review at <em>IEEE Transactions on Microwave Theory and Techniques</em>.</p>
+      <div class="chips">
+        <span class="chip">Zynq UltraScale+ RFSoC</span><span class="chip">FR2/FR3 mmWave</span><span class="chip">Vivado / Vitis</span><span class="chip">Real-time DSP</span>
+      </div>
+      <div class="project-links">
+        <a href="https://doi.org/10.1109/MAES.2025.3586213" target="_blank" rel="noopener">Read the paper (DOI) ↗</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">A2A Lab, IIIT Delhi · Over-the-Air Demo</div>
+          <h3>RFSoC-Based IEEE 802.11ad Wireless Testbed for ISAC</h3>
+        </div>
+        <div class="project-meta">2026</div>
+      </div>
+      <p>Built and validated an RFSoC-based IEEE 802.11ad wireless testbed, over-the-air, for defence-relevant sensing applications — FPGA-accelerated joint radar-communication signal processing at millimeter-wave frequencies. Presented at IEEE MTT-S IMS RFSA 2026, and an earlier version won <strong>Best Demo Paper</strong> at COMSNETS 2025 and 2026.</p>
+      <div class="chips">
+        <span class="chip">IEEE 802.11ad</span><span class="chip">FPGA Acceleration</span><span class="chip">Range/Velocity Estimation</span><span class="chip">Over-the-Air Testbed</span>
+      </div>
+      <div class="project-links">
+        <a href="https://doi.org/10.1109/IMSRFSA70221.2026.11624280" target="_blank" rel="noopener">IMS RFSA 2026 paper ↗</a>
+        <a href="https://doi.org/10.1109/COMSNETS63942.2025.10885553" target="_blank" rel="noopener">COMSNETS best-demo paper ↗</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">FIU RAND Circuits Lab, Miami</div>
+          <h3>FR2/FR3 Millimeter-Wave ISAC Hardware Testbed</h3>
+        </div>
+        <div class="project-meta">Jun 2026 — Present</div>
+      </div>
+      <p>As a Visiting Research Scholar under Prof. Arjuna Madanayake, building a millimeter-wave hardware testbed spanning FR2 and FR3 bands — integrating the RF front-end and antenna hardware with FPGA-based real-time processing, then validating performance over-the-air in a real radio environment.</p>
+      <div class="chips">
+        <span class="chip">RF Front-End</span><span class="chip">Antenna Integration</span><span class="chip">FPGA Real-Time Processing</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">Antenna Design Portfolio</div>
+          <h3>10+ Antennas: UWB, 5G mmWave, MIMO, WLAN &amp; GPS</h3>
+        </div>
+        <div class="project-meta">2020 — 2024</div>
+      </div>
+      <p>Designed and published a series of antennas addressing miniaturization and multi-band coverage: a low-cost flower-shaped UWB antenna (<em>Prog. Electromagn. Res. B</em>, 2022), a compact 5G millimeter-wave patch antenna for the n-260 band, two-port and three-port MIMO antennas, switchable WiFi/WiMAX/WLAN/UWB antennas, and a miniaturized GPS patch antenna — each simulated in HFSS/CST and validated against measurement.</p>
+      <div class="chips">
+        <span class="chip">Ansys HFSS</span><span class="chip">CST Studio Suite</span><span class="chip">Antenna Miniaturization</span><span class="chip">MIMO</span>
+      </div>
+      <div class="project-links">
+        <a href="#publications">See full antenna publication list ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE & EDUCATION -->
+  <section id="experience" class="wrap reveal">
+    <div class="section-head">
+      <div class="kicker">// experience</div>
+      <h2>Experience &amp; education</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h4 style="font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim); margin-bottom:18px;">Research Experience</h4>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head"><h4>Visiting Research Scholar</h4><span class="tl-date">Jun 2026 – Present</span></div>
+            <div class="tl-org">Florida International University · RF, Analog &amp; Digital (RAND) Circuits Lab, Miami, FL</div>
+            <ul>
+              <li>Designing an ISAC hardware testbed across millimeter-wave FR2 and FR3 bands.</li>
+              <li>Implementing the RF front-end and real-time signal chain for over-the-air joint radar-communication experiments, including range and velocity estimation.</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>Doctoral Researcher</h4><span class="tl-date">2022 – 2026</span></div>
+            <div class="tl-org">Algorithm to Architecture (A2A) Lab, IIIT Delhi</div>
+            <ul>
+              <li>Designed and prototyped a millimeter-wave RFSoC transceiver, integrating RF front-end and antenna hardware with FPGA-accelerated signal processing.</li>
+              <li>Built and validated an RFSoC-based IEEE 802.11ad wireless testbed over-the-air for defence-relevant sensing.</li>
+              <li>Served as Principal Investigator on a DSIR-funded RF hardware project (Radio Frequency Energy Harvesting) and Co-PI on a millimeter-wave radio development grant — ₹8.65L combined funding across two testbeds.</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>Graduate Teaching Assistant</h4><span class="tl-date">2022 – 2026</span></div>
+            <div class="tl-org">IIIT Delhi — Advanced Embedded Logic Design, Radar Systems, Circuit Theory &amp; Devices, Computer Organisation, Linear Algebra</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim); margin-bottom:18px;">Education</h4>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-head"><h4>Ph.D., Electronics &amp; Communication Engineering</h4><span class="tl-date">2022 – 2026</span></div>
+            <div class="tl-org">IIIT Delhi · CGPA 8.54/10</div>
+            <ul><li>Thesis: Millimeter Wave Software Defined Radio for ISAC Transceiver</li></ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>B.Tech, Electronics &amp; Communication Engineering</h4><span class="tl-date">2018 – 2022</span></div>
+            <div class="tl-org">VIT Bhopal University · CGPA 9.02/10 — <strong>Gold Medalist</strong>, ranked 1st in department</div>
+          </div>
+        </div>
+
+        <h4 style="font-size:14px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim); margin:32px 0 16px;">Honors &amp; Awards</h4>
+        <div class="awards-grid">
+          <div class="award-card"><span>COMSNETS Best Demo Paper</span><span class="y">2025, '26</span></div>
+          <div class="award-card"><span>Qualcomm Innovation Fellowship</span><span class="y">2024</span></div>
+          <div class="award-card"><span>TCS Research Scholar Award</span><span class="y">2024</span></div>
+          <div class="award-card"><span>IIITD Distinguished TA Award</span><span class="y">2025</span></div>
+          <div class="award-card"><span>IEEE MTT-S Chapter Travel Grant</span><span class="y">2026</span></div>
+          <div class="award-card"><span>RIISE Best Demo &amp; Shark Tank Award</span><span class="y">2025</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications" class="wrap reveal">
+    <div class="section-head">
+      <div class="kicker">// publications</div>
+      <h2>16 peer-reviewed publications</h2>
+      <p class="section-sub">2 journals · 14 conferences · full list also on <a href="https://scholar.google.com/citations?user=LXbZNdgAAAAJ&hl=en" style="color:var(--accent)" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    </div>
+
+    <div class="pub-group">
+      <h4>Journals</h4>
+      <div class="pub">
+        <div class="year mono">2026</div>
+        <div><div class="title">Adaptive High-Speed Radar Signal Processing Architecture for 3-D Localization of Multiple Targets on System on Chip</div>
+        <div class="venue">A. Tewari, <strong>J. Mangal</strong>, S. J. Darak, S. S. Ram, A. Shukla · IEEE Transactions on Circuits and Systems I, vol. 73, no. 8, pp. 5473–5486 <a class="doi" href="https://doi.org/10.1109/TCSI.2026.3694910" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2025</div>
+        <div><div class="title">Millimeter Wave Frontend for Integrated Sensing and Communication System Transceiver on Edge</div>
+        <div class="venue"><strong>J. Mangal</strong>, K. Joshi, K. N. Reddy, S. Jain, S. S. Ram, S. J. Darak · IEEE Aerospace and Electronic Systems Magazine, pp. 1–12 <a class="doi" href="https://doi.org/10.1109/MAES.2025.3586213" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2022</div>
+        <div><div class="title">A Low-Cost Miniaturized Flower-Shaped Printed Antenna with Enhanced Bandwidth for UWB Applications</div>
+        <div class="venue">N. Anveshkumar, <strong>J. Mangal</strong>, S. Das, B. T. Madhav, W. A. E. Ali · Progress In Electromagnetics Research B, vol. 96, pp. 1–18 <a class="doi" href="https://doi.org/10.2528/PIERB22031704" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+    </div>
+
+    <div class="pub-group">
+      <h4>Under Review</h4>
+      <div class="pub">
+        <div class="year mono">—</div>
+        <div><div class="title">Prototype and Real-Time Over-The-Air Evaluation of Millimeter Wave Integrated Sensing and Communication Transceiver at Edge</div>
+        <div class="venue"><strong>J. Mangal</strong>, A. Choudhary, S. J. Darak, S. S. Ram, U. Choudhary · IEEE Transactions on Microwave Theory and Techniques (under review)</div></div>
+      </div>
+    </div>
+
+    <div class="pub-group">
+      <h4>Conferences</h4>
+      <div class="pub">
+        <div class="year mono">2026</div>
+        <div><div class="title">FPGA Acceleration and Over-the-Air Validation of IEEE 802.11ad Based ISAC using RFSoC and Millimeter Wave Front-Ends</div>
+        <div class="venue"><strong>J. Mangal</strong>, A. Choudhary, J. Tekchandani, S. S. Ram, S. Darak, J. Bahuguna · IEEE MTT-S IMS RFSA, Boston, pp. 87–90 <a class="doi" href="https://doi.org/10.1109/IMSRFSA70221.2026.11624280" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2026</div>
+        <div><div class="title">High Resolution Range Estimation Using Millimeter Wave ISAC on RFSoC</div>
+        <div class="venue"><strong>J. Mangal</strong>, A. Choudhary, S. J. Darak, S. S. Ram · COMSNETS, Bangalore, pp. 1362–1364 <a class="doi" href="https://doi.org/10.1109/COMSNETS63942.2025.10885553" target="_blank" rel="noopener">DOI ↗</a> <span class="award">Best Demo Paper</span></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2025</div>
+        <div><div class="title">Radar Enabled Adaptive Modulation for Millimeter Wave Integrated Sensing and Communication</div>
+        <div class="venue"><strong>J. Mangal</strong>, S. J. Darak, S. S. Ram · URSI AP-RASC, Sydney, pp. 1–4 <a class="doi" href="https://doi.org/10.46620/URSIAPRASC25/GJEW5762" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2025</div>
+        <div><div class="title">Demo: An RFSoC-Based Testbed for Over-the-Air Wireless Transceiver at Millimeter Wave Frequency</div>
+        <div class="venue">J. Tekchandani, <strong>J. Mangal</strong>, S. J. Darak, S. S. Ram · COMSNETS, Bangalore, pp. 1362–1364 <a class="doi" href="https://doi.org/10.1109/COMSNETS63942.2025.10885553" target="_blank" rel="noopener">DOI ↗</a> <span class="award">Best Demo Paper</span></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2024</div>
+        <div><div class="title">Miniaturized Narrow Band Patch Antenna for GPS Application Using Technique of Mini Slot Insertion</div>
+        <div class="venue"><strong>J. Mangal</strong> · IEEE SCEECS, Bhopal, pp. 1–5 <a class="doi" href="https://doi.org/10.1109/SCEECS61402.2024.10482311" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2024</div>
+        <div><div class="title">Dual-Band Frequency Reconfigurable Antenna in Unlicensed Ultra-Wideband Frequency Spectrum</div>
+        <div class="venue"><strong>J. Mangal</strong> · IEEE SCEECS, Bhopal, pp. 1–5 <a class="doi" href="https://doi.org/10.1109/SCEECS61402.2024.10482371" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2024</div>
+        <div><div class="title">A Planar Monopole Antenna for WiMax, WiFi, WLAN, and Ultra-Wideband Frequencies with a Half Moon-Slotted Ring Shape</div>
+        <div class="venue"><strong>J. Mangal</strong> · IEEE SCEECS, Bhopal, pp. 1–5 <a class="doi" href="https://doi.org/10.1109/SCEECS61402.2024.10482313" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2021</div>
+        <div><div class="title">A Compact Millimeter Wave 5G Patch Antenna for n-260 Band Frequency Range Applications</div>
+        <div class="venue"><strong>J. Mangal</strong>, A. A. Kumar · IEEE CSNT, pp. 5–9 <a class="doi" href="https://doi.org/10.1109/CSNT51715.2021.9509612" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2021</div>
+        <div><div class="title">An Annular Shaped Two-Port MIMO Antenna for Ultra Wideband Frequency Range Applications</div>
+        <div class="venue"><strong>J. Mangal</strong>, A. A. Kumar · IEEE CENTCON, pp. 218–221 <a class="doi" href="https://doi.org/10.1109/CENTCON52345.2021.9688272" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2021</div>
+        <div><div class="title">A Miniaturized Rectangular Slotted Patch Antenna for WiFi Frequency Range Applications</div>
+        <div class="venue"><strong>J. Mangal</strong>, L. A. Varma · IEEE AESPC, pp. 1–5 <a class="doi" href="https://doi.org/10.1109/AESPC52704.2021.9708532" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2021</div>
+        <div><div class="title">An Annular Switchable Antenna for WiFi, WiMax, WLAN and UWB Frequency Range Applications</div>
+        <div class="venue"><strong>J. Mangal</strong>, N. Gupta · IEEE CAPS, pp. 1–4 <a class="doi" href="https://doi.org/10.1109/CAPS52117.2021.9730725" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2021</div>
+        <div><div class="title">A Compact Three Port Circular MIMO Antenna for Unlicensed UWB Frequency Range Applications</div>
+        <div class="venue"><strong>J. Mangal</strong> · IEEE CAPS, pp. 1–4 <a class="doi" href="https://doi.org/10.1109/CAPS52117.2021.9730661" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2021</div>
+        <div><div class="title">A High Gain Planar Monopole Hexagonal Circular Slotted Patch Antenna for Ultra-Wideband and Multiple Frequency Range Applications</div>
+        <div class="venue"><strong>J. Mangal</strong>, Y. Gour · IEEE CAPS, pp. 1–4 <a class="doi" href="https://doi.org/10.1109/CAPS52117.2021.9730637" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2020</div>
+        <div><div class="title">Miniaturization of a Conventional WLAN 2.45GHz Patch Antenna Using Slot Insertion Technique</div>
+        <div class="venue"><strong>J. Mangal</strong>, G. Varshney, N. Anveshkumar · IEEE ICCCNT, pp. 1–7 <a class="doi" href="https://doi.org/10.1109/ICCCNT49239.2020.9225664" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2020</div>
+        <div><div class="title">RFID Reader with Miniaturized Horn Patch for Microwave Frequency Applications at 5.8 GHz</div>
+        <div class="venue"><strong>J. Mangal</strong> · IEEE IBSSC, pp. 243–246 <a class="doi" href="https://doi.org/10.1109/IBSSC51096.2020.9332164" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2020</div>
+        <div><div class="title">A Smart Wear Based Portable Health Monitoring System</div>
+        <div class="venue"><strong>J. Mangal</strong> · IEEE SCEECS, Bhopal, pp. 1–6 <a class="doi" href="https://doi.org/10.1109/SCEECS48394.2020.68" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap reveal">
+    <div class="contact-box">
+      <div class="kicker" style="justify-content:center; display:flex;">// get in touch</div>
+      <h2>Let's talk RF, antennas, or ISAC hardware.</h2>
+      <p class="section-sub" style="margin:14px auto 0;">Open to RF design, antenna, and hardware engineering roles — internships and full-time.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:jaim@iiitd.ac.in">✉ jaim@iiitd.ac.in</a>
+        <a class="btn" href="https://www.linkedin.com/in/jaimangal/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=LXbZNdgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+        <a class="btn" href="Jai_Resume_PhD.pdf" download>↓ Download Résumé</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Jai Mangal · New Delhi, India · Built and hosted on GitHub Pages</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if(saved){ root.setAttribute('data-theme', saved); themeToggle.textContent = saved === 'dark' ? '☀️' : '🌙'; }
+  themeToggle.addEventListener('click', () => {
+    const cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', cur);
+    localStorage.setItem('theme', cur);
+    themeToggle.textContent = cur === 'dark' ? '☀️' : '🌙';
+  });
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+  }, {threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
