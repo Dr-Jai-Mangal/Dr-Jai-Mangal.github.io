@@ -7,7 +7,7 @@
 <meta name="description" content="Jai Mangal — RF design engineer and antenna researcher building millimeter-wave RFSoC transceivers for Integrated Sensing & Communication. Aerospace & defence RF hardware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05070c; --bg-2:#0a0e18; --card:rgba(255,255,255,.035); --card-solid:#0e121c;
@@ -15,7 +15,7 @@
   --border:rgba(255,255,255,.09); --border-strong:rgba(255,255,255,.16);
   --accent:#4c8bff; --accent-2:#22d3ee; --accent-3:#a78bfa;
   --accent-soft:rgba(76,139,255,.12);
-  --mono:'JetBrains Mono', monospace; --sans:'Inter', -apple-system, sans-serif; --disp:'Space Grotesk', 'Inter', sans-serif;
+  --mono:'JetBrains Mono', monospace; --sans:'Inter', -apple-system, sans-serif; --disp:'Source Serif 4', Georgia, 'Times New Roman', serif;
   --radius:18px; --radius-sm:12px;
   --shadow-glow:0 0 0 1px rgba(76,139,255,.15), 0 20px 60px -20px rgba(76,139,255,.25);
   color-scheme: dark;
@@ -98,9 +98,44 @@ body{background-color:var(--bg); transition:background-color 1s ease, color .3s 
 }
 [data-theme="light"] .vignette{background:none;}
 
-/* ===== HERO BACKGROUND CANVAS (confined to hero only, not full page) ===== */
-.hero{overflow:hidden;}
-#bgCanvas{position:absolute; top:0; left:0; z-index:0; pointer-events:none; width:100%; height:100%;}
+/* ===== SCROLL-DRIVEN RF SCENES =====
+   One large glowing line-art SVG per section (base station, radiation pattern,
+   drone+radar, satellite, spectrum, array, link). The active scene zooms in
+   (scale 1.18 -> 1) and fades up; inactive scenes fade out. Internal parts keep
+   moving via transform/opacity keyframes only. */
+.scene-stack{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+.scene{
+  position:absolute; right:-4vw; top:50%; width:56vw; max-width:860px; min-width:420px;
+  opacity:0; transform:translateY(-50%) scale(1.18);
+  transition:opacity 1.1s ease, transform 1.8s cubic-bezier(.16,.8,.24,1);
+  will-change:opacity, transform;
+}
+.scene.active{opacity:.55; transform:translateY(-50%) scale(1);}
+.scene svg{width:100%; height:auto; display:block;}
+.scene .st{fill:none; stroke:#6ea2ff; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.scene .st2{fill:none; stroke:#3fd6ea; stroke-width:1.7; stroke-linecap:round;}
+.scene .st3{fill:none; stroke:#b79cff; stroke-width:1.7; stroke-linecap:round;}
+.scene .stGold{fill:none; stroke:#f5c542; stroke-width:1.7; stroke-linecap:round;}
+.scene .dim{opacity:.45;}
+.scene .dot{fill:#3fd6ea; stroke:none;}
+@media (max-width:900px){ .scene{opacity:0 !important;} } /* keep mobile clean & fast */
+
+/* scene part animations — transform/opacity only */
+.wv{transform-box:fill-box; transform-origin:center; animation:wvExpand 3.6s ease-out infinite;}
+.wv.d1{animation-delay:1.2s;} .wv.d2{animation-delay:2.4s;}
+@keyframes wvExpand{0%{transform:scale(.15); opacity:.95;} 100%{transform:scale(1); opacity:0;}}
+.sweepG{transform-box:fill-box; transform-origin:center; animation:spin 7s linear infinite;}
+.bob{animation:bobY 4.5s ease-in-out infinite alternate;}
+@keyframes bobY{from{transform:translateY(0);} to{transform:translateY(16px);}}
+.driftX{animation:driftSat 12s ease-in-out infinite alternate;}
+@keyframes driftSat{from{transform:translateX(0);} to{transform:translateX(-30px);}}
+.flow{stroke-dasharray:7 9; animation:dashFlow 1.1s linear infinite;}
+.flow.slow{animation-duration:2.2s;}
+@keyframes dashFlow{to{stroke-dashoffset:-32;}}
+.blink{animation:blinkOp 2s ease-in-out infinite;}
+@keyframes blinkOp{0%,100%{opacity:1;} 50%{opacity:.15;}}
+.beamSteer{transform-box:fill-box; transform-origin:50% 100%; animation:steer 6s ease-in-out infinite alternate;}
+@keyframes steer{from{transform:rotate(-14deg);} to{transform:rotate(14deg);}}
 
 /* ===== SCROLL PROGRESS ===== */
 #progress{position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); z-index:200; width:0%; transition:width .1s linear;}
@@ -410,6 +445,158 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
 </div>
 <div class="orb orb-a" id="orbA"></div>
 <div class="orb orb-b" id="orbB"></div>
+
+<!-- ===== SCROLL-DRIVEN RF SCENES (one per section) ===== -->
+<div class="scene-stack" aria-hidden="true">
+
+  <!-- HERO: 5G base station tower with expanding radio waves -->
+  <div class="scene active" id="scene-hero">
+    <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+      <g class="st">
+        <path d="M290 590 L310 180 L330 180 L350 590" class="dim"/>
+        <path d="M296 520 L344 520 M300 450 L340 450 M303 380 L337 380 M306 310 L334 310 M308 240 L332 240" class="dim"/>
+        <path d="M296 520 L340 450 M344 520 L300 450 M300 450 L337 380 M340 450 L303 380 M303 380 L334 310 M337 380 L306 310 M306 310 L332 240 M334 310 L308 240"/>
+        <rect x="296" y="150" width="14" height="46" rx="3"/>
+        <rect x="330" y="150" width="14" height="46" rx="3"/>
+        <rect x="313" y="140" width="14" height="46" rx="3"/>
+        <path d="M320 140 L320 110"/>
+        <path d="M240 590 L400 590" class="dim"/>
+      </g>
+      <g class="st2">
+        <circle class="wv" cx="320" cy="105" r="150"/>
+        <circle class="wv d1" cx="320" cy="105" r="150"/>
+        <circle class="wv d2" cx="320" cy="105" r="150"/>
+        <circle class="dot blink" cx="320" cy="105" r="5"/>
+      </g>
+      <g class="st3 dim">
+        <path d="M120 590 L120 555 L160 555 L160 590 M132 555 L132 535 L148 535 L148 555"/>
+        <path d="M480 590 L480 545 L540 545 L540 590 M495 545 L495 525 L525 525 L525 545"/>
+        <path class="flow slow" d="M150 535 Q 230 300 310 150"/>
+        <path class="flow slow" d="M505 525 Q 420 320 335 155"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ABOUT: antenna radiation pattern (polar plot) -->
+  <div class="scene" id="scene-about">
+    <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+      <g class="st2 dim">
+        <circle cx="320" cy="320" r="80"/><circle cx="320" cy="320" r="150"/>
+        <circle cx="320" cy="320" r="220"/><circle cx="320" cy="320" r="285"/>
+        <path d="M320 35 L320 605 M35 320 L605 320 M118 118 L522 522 M522 118 L118 522"/>
+      </g>
+      <g class="st">
+        <path class="blink" d="M320 320 C 260 240 250 120 320 60 C 390 120 380 240 320 320 Z"/>
+        <path d="M320 320 C 380 300 450 280 480 320 C 450 360 380 340 320 320 Z" class="dim"/>
+        <path d="M320 320 C 260 300 190 280 160 320 C 190 360 260 340 320 320 Z" class="dim"/>
+        <path d="M320 320 C 340 380 350 440 320 470 C 290 440 300 380 320 320 Z" class="dim"/>
+      </g>
+      <g class="st3"><g class="sweepG"><path d="M320 320 L320 40"/></g></g>
+      <circle class="dot" cx="320" cy="320" r="6"/>
+    </svg>
+  </div>
+
+  <!-- RESEARCH: drone tracked by ground radar -->
+  <div class="scene" id="scene-research">
+    <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+      <g class="bob">
+        <g class="st">
+          <rect x="290" y="150" width="60" height="26" rx="9"/>
+          <path d="M290 160 L220 120 M350 160 L420 120"/>
+          <path d="M290 168 L220 205 M350 168 L420 205"/>
+          <ellipse cx="220" cy="115" rx="34" ry="7"/><ellipse cx="420" cy="115" rx="34" ry="7"/>
+          <ellipse cx="220" cy="210" rx="34" ry="7"/><ellipse cx="420" cy="210" rx="34" ry="7"/>
+          <circle class="dot blink" cx="320" cy="163" r="4"/>
+        </g>
+      </g>
+      <g class="st2">
+        <path d="M110 590 L190 590 L175 540 L125 540 Z"/>
+        <circle cx="150" cy="515" r="26"/>
+        <path d="M150 489 L150 470"/>
+        <path class="dim" d="M185 480 A 90 90 0 0 1 235 395"/>
+        <path class="dim" d="M205 500 A 140 140 0 0 1 285 365"/>
+        <path class="dim" d="M225 520 A 190 190 0 0 1 335 340"/>
+      </g>
+      <path class="st3 flow" d="M170 495 Q 240 320 305 185"/>
+      <g class="st dim"><path d="M60 590 L580 590"/></g>
+    </svg>
+  </div>
+
+  <!-- EXPERIENCE: satellite linking two ground stations -->
+  <div class="scene" id="scene-experience">
+    <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+      <g class="driftX">
+        <g class="st">
+          <rect x="285" y="95" width="70" height="44" rx="7"/>
+          <path d="M285 117 L215 117 M355 117 L425 117"/>
+          <rect x="165" y="99" width="50" height="36" rx="4"/><path d="M178 99 L178 135 M191 99 L191 135 M204 99 L204 135"/>
+          <rect x="425" y="99" width="50" height="36" rx="4"/><path d="M438 99 L438 135 M451 99 L451 135 M464 99 L464 135"/>
+          <path d="M320 139 L320 158"/><circle cx="320" cy="165" r="7"/>
+        </g>
+      </g>
+      <g class="st2">
+        <path d="M95 590 A 260 120 0 0 1 545 590" class="dim"/>
+        <path d="M130 560 L180 560 L170 528 L140 528 Z"/><path d="M155 528 A 26 26 0 0 1 190 505"/>
+        <path d="M460 560 L510 560 L500 528 L470 528 Z"/><path d="M485 528 A 26 26 0 0 0 450 505"/>
+      </g>
+      <path class="st3 flow" d="M185 510 Q 250 300 310 172"/>
+      <path class="st3 flow" d="M455 510 Q 395 300 332 172"/>
+      <circle class="dot blink" cx="320" cy="165" r="4"/>
+    </svg>
+  </div>
+
+  <!-- PUBLICATIONS: spectrum analyser waveform -->
+  <div class="scene" id="scene-publications">
+    <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+      <g class="st2 dim">
+        <path d="M80 110 L80 540 L580 540"/>
+        <path d="M80 200 L580 200 M80 290 L580 290 M80 380 L580 380 M80 470 L580 470"/>
+      </g>
+      <path class="st flow slow" d="M80 500 L140 500 L160 470 L180 500 L220 500 L245 300 L260 180 L275 300 L300 500 L340 500 L360 440 L380 500 L420 500 L445 350 L460 260 L475 350 L500 500 L580 500"/>
+      <g class="st3 dim">
+        <rect x="238" y="160" width="44" height="20" rx="4"/>
+        <rect x="438" y="240" width="44" height="20" rx="4"/>
+      </g>
+      <circle class="dot blink" cx="260" cy="180" r="5"/>
+      <circle class="dot blink" cx="460" cy="260" r="5"/>
+    </svg>
+  </div>
+
+  <!-- AWARDS: phased-array panel steering a beam -->
+  <div class="scene" id="scene-awards">
+    <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+      <g class="stGold">
+        <rect x="200" y="380" width="240" height="160" rx="10"/>
+        <path d="M225 405 h38 v38 h-38 Z M291 405 h38 v38 h-38 Z M357 405 h38 v38 h-38 Z M225 471 h38 v38 h-38 Z M291 471 h38 v38 h-38 Z M357 471 h38 v38 h-38 Z" class="dim"/>
+        <path d="M280 540 L280 590 M360 540 L360 590 M240 590 L400 590"/>
+      </g>
+      <g class="beamSteer">
+        <path class="st2" d="M320 380 L230 120 M320 380 L410 120"/>
+        <path class="st2 dim" d="M255 195 A 90 90 0 0 1 385 195 M235 140 A 120 120 0 0 1 405 140"/>
+      </g>
+      <circle class="dot blink" cx="320" cy="380" r="5"/>
+    </svg>
+  </div>
+
+  <!-- CONTACT: two masts, live link -->
+  <div class="scene" id="scene-contact">
+    <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">
+      <g class="st">
+        <path d="M120 590 L140 300 L160 590 M126 500 L154 500 M130 430 L150 430 M134 360 L146 360"/>
+        <path d="M140 300 L140 275"/><circle cx="140" cy="268" r="6"/>
+      </g>
+      <g class="st3">
+        <path d="M480 590 L500 300 L520 590 M486 500 L514 500 M490 430 L510 430 M494 360 L506 360"/>
+        <path d="M500 300 L500 275"/><circle cx="500" cy="268" r="6"/>
+      </g>
+      <path class="st2 flow" d="M150 262 Q 320 150 490 262"/>
+      <path class="st2 flow slow dim" d="M150 275 Q 320 190 490 275"/>
+      <circle class="dot blink" cx="320" cy="204" r="5"/>
+      <g class="st dim"><path d="M80 590 L560 590"/></g>
+    </svg>
+  </div>
+</div>
+
 <div class="vignette"></div>
 <div id="progress"></div>
 
@@ -425,7 +612,6 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <a href="#contact">Contact</a>
     </div>
     <div class="navright">
-      <button class="iconbtn" id="themeToggle" title="Toggle theme">☀️</button>
       <a class="btn primary" href="Jai_Resume_PhD.pdf" download>↓ Résumé</a>
     </div>
   </nav>
@@ -434,7 +620,6 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
 <main id="top">
   <!-- ================= HERO ================= -->
   <section class="hero" id="hero">
-    <canvas id="bgCanvas"></canvas>
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow reveal show"><span class="pulse-dot"></span> OPEN TO RF DESIGN &amp; ANTENNA ROLES</span>
@@ -840,19 +1025,9 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* ---------- THEME ---------- */
-const themeToggle = document.getElementById('themeToggle');
+/* ---------- DARK THEME ONLY ---------- */
 const root = document.documentElement;
-const saved = localStorage.getItem('theme') || 'dark';
-root.setAttribute('data-theme', saved);
-themeToggle.textContent = saved === 'dark' ? '☀️' : '🌙';
-themeToggle.addEventListener('click', () => {
-  const cur = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', cur);
-  localStorage.setItem('theme', cur);
-  themeToggle.textContent = cur === 'dark' ? '☀️' : '🌙';
-  if(cur === 'light') document.body.style.backgroundColor = '';
-});
+root.setAttribute('data-theme', 'dark');
 
 /* ---------- SCROLL (rAF-throttled: progress bar, back-to-top, hero parallax) ---------- */
 const progress = document.getElementById('progress');
@@ -890,11 +1065,7 @@ const sectionTheme = {
 function applySectionTheme(id){
   const t = sectionTheme[id];
   if(!t) return;
-  if(root.getAttribute('data-theme') !== 'light'){
-    document.body.style.backgroundColor = t.bg;
-  }
-  orbA.style.setProperty('--orb1', t.o1);
-  orbB.style.setProperty('--orb2', t.o2);
+  document.body.style.backgroundColor = t.bg;
   orbA.style.background = 'radial-gradient(circle at 35% 35%, ' + t.o1 + ', transparent 70%)';
   orbB.style.background = 'radial-gradient(circle at 60% 60%, ' + t.o2 + ', transparent 70%)';
 }
@@ -907,6 +1078,11 @@ const navObserver = new IntersectionObserver((entries) => {
       if(tint){
         document.querySelectorAll('.tint').forEach(t => t.classList.remove('active'));
         tint.classList.add('active');
+      }
+      const scene = document.getElementById('scene-' + id);
+      if(scene){
+        document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+        scene.classList.add('active');
       }
       applySectionTheme(id);
     }
@@ -978,80 +1154,6 @@ for(let i=0;i<28;i++){
   strip.appendChild(bar);
 }
 
-/* ---------- CANVAS: SIGNAL / NETWORK BACKGROUND (confined to hero, paused off-screen) ---------- */
-const canvas = document.getElementById('bgCanvas');
-const ctx = canvas.getContext('2d');
-const heroEl = document.getElementById('hero');
-let W, H, particles = [], rafId = null, running = false;
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NUM = reduceMotion ? 0 : (window.innerWidth < 700 ? 20 : 38);
-
-function resize(){
-  const rect = heroEl.getBoundingClientRect();
-  W = canvas.width = Math.round(rect.width);
-  H = canvas.height = Math.round(rect.height);
-}
-
-function isDark(){ return root.getAttribute('data-theme') !== 'light'; }
-
-class P{
-  constructor(){
-    this.x = Math.random()*W; this.y = Math.random()*H;
-    this.vx = (Math.random()-.5)*0.22; this.vy = (Math.random()-.5)*0.22;
-    this.r = 1 + Math.random()*1.6;
-  }
-  step(){
-    this.x += this.vx; this.y += this.vy;
-    if(this.x < 0 || this.x > W) this.vx *= -1;
-    if(this.y < 0 || this.y > H) this.vy *= -1;
-  }
-}
-function seed(){ particles = []; for(let i=0;i<NUM;i++) particles.push(new P()); }
-
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  const dark = isDark();
-  const lineColor = dark ? 'rgba(120,160,255,' : 'rgba(60,100,220,';
-  const dotColor = dark ? 'rgba(140,190,255,' : 'rgba(60,110,230,';
-
-  for(let i=0;i<particles.length;i++){
-    const a = particles[i];
-    a.step();
-    for(let j=i+1;j<particles.length;j++){
-      const b = particles[j];
-      const dx = a.x-b.x, dy = a.y-b.y;
-      const dist2 = dx*dx+dy*dy;
-      if(dist2 < 22500){ // 150px
-        const dist = Math.sqrt(dist2);
-        ctx.strokeStyle = lineColor + (0.16 * (1-dist/150)) + ')';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
-        ctx.stroke();
-      }
-    }
-    ctx.fillStyle = dotColor + '0.6)';
-    ctx.beginPath();
-    ctx.arc(a.x, a.y, a.r, 0, Math.PI*2);
-    ctx.fill();
-  }
-  rafId = requestAnimationFrame(draw);
-}
-function start(){ if(!running && !reduceMotion){ running = true; rafId = requestAnimationFrame(draw); } }
-function stop(){ running = false; if(rafId) cancelAnimationFrame(rafId); }
-
-if(!reduceMotion){
-  resize(); seed();
-  new IntersectionObserver((entries)=>{
-    entries.forEach(e=> e.isIntersecting ? start() : stop());
-  }, {threshold:0}).observe(heroEl);
-  document.addEventListener('visibilitychange', ()=>{ document.hidden ? stop() : (heroEl.getBoundingClientRect().bottom > 0 && start()); });
-  let resizeTimer;
-  window.addEventListener('resize', ()=>{
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(()=>{ resize(); seed(); }, 200);
-  });
-}
 </script>
 </body>
 </html>
