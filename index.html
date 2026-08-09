@@ -15,7 +15,7 @@
   --border:rgba(10,14,24,.11); --border-strong:rgba(10,14,24,.18);
   --accent:#2452e8; --accent-2:#0e7490; --accent-3:#6d28d9;
   --accent-soft:rgba(36,82,232,.08);
-  --mono:'JetBrains Mono', monospace; --sans:'Times New Roman', Times, Georgia, serif; --disp:'Times New Roman', Times, Georgia, serif;
+  --mono:'JetBrains Mono', monospace; --sans:Georgia, 'Times New Roman', Times, serif; --disp:Georgia, 'Times New Roman', Times, serif;
   --radius:18px; --radius-sm:12px;
   --shadow-glow:0 0 0 1px rgba(36,82,232,.12), 0 20px 50px -20px rgba(36,82,232,.28);
   color-scheme: light;
@@ -23,13 +23,14 @@
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-behavior:smooth;}
 body{
-  font-family:var(--sans); background:var(--bg); color:var(--text);
-  line-height:1.65; overflow-x:hidden; transition:background .3s ease, color .3s ease;
+  font-family:var(--sans); background:var(--bg); color:var(--text); font-size:17px;
+  line-height:1.7; overflow-x:hidden; transition:background .3s ease, color .3s ease;
 }
 a{color:inherit; text-decoration:none;}
 ::selection{background:var(--accent); color:#fff;}
 .mono{font-family:var(--mono);}
 .wrap{max-width:1120px; margin:0 auto; padding:0 24px; position:relative; z-index:2;}
+@media (min-width:1400px){ .wrap{max-width:1040px;} }
 h1,h2,h3,h4{font-family:var(--disp); letter-spacing:-.02em;}
 ::-webkit-scrollbar{width:9px;}
 ::-webkit-scrollbar-track{background:transparent;}
@@ -93,7 +94,7 @@ body{background-color:var(--bg); transition:background-color 1.4s cubic-bezier(.
    transform ever animate here — no per-frame redraw cost. */
 .scene-stack{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
 .scene{
-  position:absolute; right:-1.5vw; top:50%; width:40vw; max-width:600px; min-width:320px;
+  position:absolute; right:-3vw; top:50%; width:33vw; max-width:520px; min-width:300px;
   aspect-ratio:4/5; border-radius:26px; overflow:hidden;
   opacity:0; transform:translateY(-50%) scale(1.1);
   transition:opacity 1.3s ease, transform 2.1s cubic-bezier(.16,.8,.24,1);
@@ -118,7 +119,8 @@ body{background-color:var(--bg); transition:background-color 1.4s cubic-bezier(.
 #progress{position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); z-index:200; width:0%; transition:width .1s linear;}
 
 /* ===== NAV ===== */
-header{position:sticky; top:0; z-index:100;}
+header{position:sticky; top:0; z-index:100; transition:transform .35s cubic-bezier(.4,0,.2,1);}
+header.nav-hide{transform:translateY(-100%);}
 nav.navbar{
   display:flex; align-items:center; justify-content:space-between; height:68px;
   background:color-mix(in srgb, var(--bg) 90%, transparent);
@@ -236,7 +238,7 @@ section{padding:100px 0; position:relative;}
 .kicker{font-family:var(--mono); font-size:12.5px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
 .kicker::before{content:''; width:22px; height:1px; background:var(--accent-2);}
 h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
-.section-sub{color:var(--text-dim); margin-top:12px; font-size:16px;}
+.section-sub{color:var(--text-dim); margin-top:12px; font-size:17px;}
 
 /* reveal */
 .reveal{opacity:0; transform:translateY(46px) scale(.97); transition:opacity .8s cubic-bezier(.16,.8,.24,1), transform .8s cubic-bezier(.16,.8,.24,1);}
@@ -260,7 +262,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 
 /* ===== ABOUT ===== */
 .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
-.about-grid p{color:var(--text-dim); font-size:16px; margin-bottom:16px;}
+.about-grid p{color:var(--text-dim); font-size:17px; margin-bottom:16px;}
 .about-grid p strong{color:var(--text); font-weight:600;}
 .chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:18px;}
 .chip{
@@ -285,7 +287,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .interest-card:hover{border-color:var(--accent); transform:translateY(-4px); box-shadow:var(--shadow-glow);}
 .interest-icon{font-size:22px; margin-bottom:14px; display:inline-block;}
 .interest-card h4{font-size:15px; font-weight:600; margin-bottom:8px; font-family:var(--sans);}
-.interest-card p{font-size:13.5px; color:var(--text-dim); line-height:1.5;}
+.interest-card p{font-size:14.5px; color:var(--text-dim); line-height:1.55;}
 
 /* ===== PROJECTS ===== */
 .project{
@@ -296,13 +298,17 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .project-tag{font-family:var(--mono); font-size:11.5px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;}
 .project h3{font-size:21px; font-weight:600; margin-bottom:12px; font-family:var(--disp);}
 .project-meta{font-family:var(--mono); font-size:12px; color:var(--text-dim); white-space:nowrap; padding:4px 10px; border:1px solid var(--border); border-radius:6px;}
-.project p.desc{color:var(--text-dim); font-size:15px; margin:0 0 18px; line-height:1.65;}
+.project p.desc{color:var(--text-dim); font-size:16px; margin:0 0 18px; line-height:1.7;}
 .project-links{display:flex; gap:16px; margin-top:18px; font-size:13.5px; font-weight:600; flex-wrap:wrap;}
 .project-links a{color:var(--accent-2); display:inline-flex; align-items:center; gap:5px;}
 .project-links a:hover{text-decoration:underline;}
 
 /* ===== TIMELINE ===== */
-.timeline{position:relative; padding-left:32px;}
+.timeline{
+  position:relative; padding:22px 22px 22px 44px; margin-left:-12px;
+  background:rgba(255,255,255,.78); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:0 2px 14px -6px rgba(13,17,23,.14);
+}
 .timeline::before{content:''; position:absolute; left:5px; top:6px; bottom:6px; width:2px; background:var(--border); transform-origin:top; }
 .timeline .tl-line-fill{position:absolute; left:5px; top:6px; width:2px; background:linear-gradient(180deg,var(--accent),var(--accent-2)); height:0%; transition:height 1.4s cubic-bezier(.2,.7,.2,1);}
 .tl-item{position:relative; padding-bottom:34px;}
@@ -314,8 +320,8 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .tl-head{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:baseline;}
 .tl-head h4{font-size:17px; font-weight:600; font-family:var(--sans);}
 .tl-date{font-family:var(--mono); font-size:12px; color:var(--accent-2);}
-.tl-org{color:var(--text-dim); font-size:13.5px; margin-top:3px;}
-.tl-item ul{margin:12px 0 0 18px; color:var(--text-dim); font-size:14.5px;}
+.tl-org{color:var(--text-dim); font-size:14.5px; margin-top:3px;}
+.tl-item ul{margin:12px 0 0 18px; color:var(--text-dim); font-size:15.5px;}
 .tl-item li{margin-bottom:6px;}
 
 .subhead{font-size:13px; text-transform:uppercase; letter-spacing:.07em; color:var(--text-dim); margin-bottom:22px; font-family:var(--mono);}
@@ -345,15 +351,18 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
   background:var(--card); color:var(--text-dim); cursor:pointer; transition:.2s;
 }
 .pub-tab.active, .pub-tab:hover{border-color:var(--accent); color:var(--text); background:var(--accent-soft);}
-.pub-group{margin-bottom:30px;}
+.pub-group{
+  margin-bottom:30px; background:rgba(255,255,255,.82); border:1px solid var(--border); border-radius:var(--radius);
+  padding:28px 26px; box-shadow:0 2px 14px -6px rgba(13,17,23,.14);
+}
 .pub-group h4{font-family:var(--mono); font-size:12.5px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:16px;}
 .pub{
-  display:grid; grid-template-columns:60px 1fr; gap:18px; padding:17px 14px; border-radius:10px; font-size:14.5px; transition:.2s;
+  display:grid; grid-template-columns:60px 1fr; gap:18px; padding:17px 14px; border-radius:10px; font-size:15.5px; transition:.2s;
 }
 .pub:hover{background:var(--card);}
 .pub .year{font-family:var(--mono); color:var(--text-dim); font-size:13px; padding-top:2px;}
-.pub .title{font-weight:600; color:var(--text); font-size:14.5px;}
-.pub .venue{color:var(--text-dim); font-size:13px; margin-top:4px;}
+.pub .title{font-weight:600; color:var(--text); font-size:15.5px;}
+.pub .venue{color:var(--text-dim); font-size:14px; margin-top:4px;}
 .pub .award{display:inline-block; margin-top:7px; font-size:11px; font-family:var(--mono); color:#b45309; background:rgba(234,160,20,.14); padding:3px 9px; border-radius:6px; border:1px solid rgba(234,160,20,.45);}
 .pub a.doi{font-size:12px; color:var(--accent-2); margin-left:8px; white-space:nowrap;}
 
@@ -437,11 +446,18 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
     <div class="scene-cap">CYGNSS satellite · NASA GNSS-reflectometry</div>
   </div>
 
-  <!-- PUBLICATIONS: bench spectrum analyser (Dave Clausen, CC BY 2.0) -->
-  <div class="scene" id="scene-publications" style="--scene-c:rgba(14,116,144,.34)">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rigol_Spectrum_Analyzer_DSA_1030A.jpg?width=1100" alt="" loading="lazy">
+  <!-- TEACHING: empty university lecture hall (Theonlysilentbob, CC BY-SA 3.0) -->
+  <div class="scene" id="scene-teaching" style="--scene-c:rgba(5,150,105,.36)">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Curtis Lecture Halls interior view2 empty class.jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">RF spectrum analyser · measurement bench</div>
+    <div class="scene-cap">Lecture hall · graduate teaching</div>
+  </div>
+
+  <!-- PUBLICATIONS: PCB macro close-up (Tobias Hanf, CC BY-SA 3.0) -->
+  <div class="scene" id="scene-publications" style="--scene-c:rgba(14,116,144,.34)">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit Board (260854457).jpeg?width=1100" alt="" loading="lazy">
+    <div class="scene-tint"></div><div class="scene-fade"></div>
+    <div class="scene-cap">RF/mixed-signal PCB · circuit detail</div>
   </div>
 
   <!-- AWARDS: AN/TPS-59 phased-array radar (U.S. Marine Corps, public domain) -->
@@ -943,7 +959,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
   <div class="wrap">
     <div>© <span id="year"></span> Jai Mangal · New Delhi, India</div>
     <div class="fmono">Built &amp; hosted on GitHub Pages</div>
-    <div class="fmono" style="margin-top:10px; opacity:.75;">Section photography via Wikimedia Commons — NASA, U.S. Navy, U.S. Marine Corps &amp; public domain sources; spectrum analyser photo © Dave Clausen (CC BY 2.0).</div>
+    <div class="fmono" style="margin-top:10px; opacity:.75;">Section photography via Wikimedia Commons — NASA, U.S. Navy, U.S. Marine Corps &amp; public domain sources; circuit board photo © Tobias Hanf (CC BY-SA 3.0); lecture hall photo © Theonlysilentbob (CC BY-SA 3.0).</div>
   </div>
 </footer>
 
@@ -956,11 +972,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const root = document.documentElement;
 root.setAttribute('data-theme', 'light');
 
-/* ---------- SCROLL (rAF-throttled: progress bar, back-to-top, hero parallax) ---------- */
+/* ---------- SCROLL (rAF-throttled: progress bar, back-to-top, hero parallax, nav auto-hide) ---------- */
 const progress = document.getElementById('progress');
 const toTopBtn = document.getElementById('toTop');
 const heroPhoto = document.querySelector('.hero-photo-wrap');
+const siteHeader = document.querySelector('header');
 let ticking = false;
+let lastScrollY = 0;
 function onScrollFrame(){
   const h = document.documentElement;
   const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
@@ -968,6 +986,12 @@ function onScrollFrame(){
   toTopBtn.classList.toggle('show', h.scrollTop > 500);
   if(heroPhoto && h.scrollTop < window.innerHeight){
     heroPhoto.style.transform = 'translateY(' + (h.scrollTop * 0.12) + 'px)';
+  }
+  if(siteHeader){
+    const goingDown = h.scrollTop > lastScrollY;
+    if(goingDown && h.scrollTop > 120){ siteHeader.classList.add('nav-hide'); }
+    else{ siteHeader.classList.remove('nav-hide'); }
+    lastScrollY = h.scrollTop;
   }
   ticking = false;
 }
