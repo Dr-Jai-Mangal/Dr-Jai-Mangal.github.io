@@ -53,6 +53,7 @@ body{background-color:var(--bg); transition:background-color 1.4s cubic-bezier(.
 #tint-about{--tc1:rgba(14,165,190,.22); --tc2:rgba(76,139,255,.16); --tx:10%; --ty:0%; --tx2:90%; --ty2:80%;}
 #tint-research{--tc1:rgba(139,92,246,.24); --tc2:rgba(14,165,190,.14); --tx:85%; --ty:-5%; --tx2:5%; --ty2:90%;}
 #tint-experience{--tc1:rgba(76,139,255,.24); --tc2:rgba(16,185,129,.16); --tx:15%; --ty:-10%; --tx2:95%; --ty2:70%;}
+#tint-teaching{--tc1:rgba(5,150,105,.24); --tc2:rgba(76,139,255,.14); --tx:80%; --ty:-10%; --tx2:10%; --ty2:90%;}
 #tint-publications{--tc1:rgba(14,165,190,.24); --tc2:rgba(139,92,246,.16); --tx:90%; --ty:0%; --tx2:0%; --ty2:100%;}
 #tint-awards{--tc1:rgba(234,160,20,.24); --tc2:rgba(76,139,255,.14); --tx:20%; --ty:-10%; --tx2:100%; --ty2:80%;}
 #tint-contact{--tc1:rgba(139,92,246,.26); --tc2:rgba(14,165,190,.18); --tx:50%; --ty:0%; --tx2:50%; --ty2:100%;}
@@ -397,6 +398,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
   <div class="tint" id="tint-about"></div>
   <div class="tint" id="tint-research"></div>
   <div class="tint" id="tint-experience"></div>
+  <div class="tint" id="tint-teaching"></div>
   <div class="tint" id="tint-publications"></div>
   <div class="tint" id="tint-awards"></div>
   <div class="tint" id="tint-contact"></div>
@@ -449,11 +451,11 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
     <div class="scene-cap">AN/TPS-59 phased-array radar</div>
   </div>
 
-  <!-- CONTACT: wireless communication tower (Yvesmayrand, CC BY-SA 3.0) -->
+  <!-- CONTACT: digital storage oscilloscope, live waveform (Ordercrazy, CC0) -->
   <div class="scene" id="scene-contact" style="--scene-c:rgba(109,40,217,.36)">
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Wireless_communication_tower.JPG?width=1100" alt="" loading="lazy">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hameg_Oscilloscope_HMO3004_Series.jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">Wireless communication tower</div>
+    <div class="scene-cap">Digital storage oscilloscope · signal front-end</div>
   </div>
 </div>
 
@@ -467,6 +469,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#experience">Experience</a>
+      <a href="#teaching">Teaching</a>
       <a href="#publications">Publications</a>
       <a href="#awards">Awards</a>
       <a href="#contact">Contact</a>
@@ -678,16 +681,9 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
     <div style="margin-top:60px;" class="about-grid">
       <div>
         <div class="subhead">Graduate Teaching Assistantship — IIIT Delhi</div>
-        <div class="glass" style="padding:8px 24px;">
-          <div class="teach-list">
-            <div class="teach-row"><div><div class="course">Advanced Embedded Logic Design (ECE573)</div><div class="prof">Prof. Sumit Darak</div></div><div class="term">Jan – May 2026</div></div>
-            <div class="teach-row"><div><div class="course">Advanced Embedded Logic Design (ECE573)</div><div class="prof">Prof. Sumit Darak</div></div><div class="term">Jan – May 2025</div></div>
-            <div class="teach-row"><div><div class="course">Embedded Logic Design (ECE270)</div><div class="prof">Prof. Sumit Darak</div></div><div class="term">Aug – Dec 2024</div></div>
-            <div class="teach-row"><div><div class="course">Radar Systems (ECE632)</div><div class="prof">Prof. Shobha Sundar Ram</div></div><div class="term">Jan – May 2024</div></div>
-            <div class="teach-row"><div><div class="course">Circuit Theory &amp; Devices (ECE215)</div><div class="prof">Prof. Shobha Sundar Ram</div></div><div class="term">Aug – Dec 2023</div></div>
-            <div class="teach-row"><div><div class="course">Computer Organisation (CSE112)</div><div class="prof">Prof. Tammam Tillo</div></div><div class="term">Jan – May 2023</div></div>
-            <div class="teach-row"><div><div class="course">Linear Algebra (MTH1000)</div><div class="prof">Prof. Acushla Saraswat</div></div><div class="term">Aug – Dec 2022</div></div>
-          </div>
+        <div class="glass" style="padding:20px 24px;">
+          <p class="desc" style="margin:0 0 14px;">Seven semesters as Teaching Assistant across six courses spanning digital logic, FPGA design, radar systems, circuit theory, computer architecture, and mathematics — for Dr. Sumit Darak, Dr. Shobha Sundar Ram, Dr. Tammam Tillo, and Dr. Acushla Saraswat.</p>
+          <a href="#teaching" style="font-size:14px;">View full teaching portfolio ↓</a>
         </div>
       </div>
       <div>
@@ -707,6 +703,81 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= TEACHING ================= -->
+  <section id="teaching" class="wrap reveal">
+    <div class="section-head">
+      <div class="kicker">Teaching</div>
+      <h2>Teaching portfolio</h2>
+      <p class="section-sub">Seven semesters as Graduate Teaching Assistant at IIIT Delhi, across six courses spanning digital logic, radar, circuits, architecture, and mathematics.</p>
+    </div>
+
+    <div class="glass project reveal">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">Prof. Sumit Darak · IIIT Delhi</div>
+          <h3>Advanced Embedded Logic Design (ECE573)</h3>
+        </div>
+        <div class="project-meta">Jan – May 2025 &amp; Jan – May 2026</div>
+      </div>
+      <p class="desc">Graduate-level course on advanced FPGA-based digital design, taught two consecutive years. Covers RTL design of complex finite-state machines, pipelining and timing closure, on-chip memory architectures, and hardware acceleration of DSP algorithms in Verilog/VHDL on Xilinx FPGAs.</p>
+    </div>
+
+    <div class="glass project reveal">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">Prof. Sumit Darak · IIIT Delhi</div>
+          <h3>Embedded Logic Design (ECE270)</h3>
+        </div>
+        <div class="project-meta">Aug – Dec 2024</div>
+      </div>
+      <p class="desc">Undergraduate introduction to digital logic and embedded systems — combinational and sequential circuit design, HDL-based design flow, and FPGA implementation of core digital building blocks.</p>
+    </div>
+
+    <div class="glass project reveal">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">Prof. Shobha Sundar Ram · IIIT Delhi</div>
+          <h3>Radar Systems (ECE632)</h3>
+        </div>
+        <div class="project-meta">Jan – May 2024</div>
+      </div>
+      <p class="desc">Graduate course on radar system fundamentals — the radar range equation, waveform design, matched filtering, target detection and tracking, with an introduction to synthetic aperture and Doppler radar.</p>
+    </div>
+
+    <div class="glass project reveal">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">Prof. Shobha Sundar Ram · IIIT Delhi</div>
+          <h3>Circuit Theory &amp; Devices (ECE215)</h3>
+        </div>
+        <div class="project-meta">Aug – Dec 2023</div>
+      </div>
+      <p class="desc">Core undergraduate course on circuit analysis and semiconductor devices — network theorems, transient and AC analysis, diode and transistor fundamentals, and an introduction to amplifier design.</p>
+    </div>
+
+    <div class="glass project reveal">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">Prof. Tammam Tillo · IIIT Delhi</div>
+          <h3>Computer Organisation (CSE112)</h3>
+        </div>
+        <div class="project-meta">Jan – May 2023</div>
+      </div>
+      <p class="desc">Undergraduate course on computer architecture — instruction set design, datapath and control unit implementation, pipelining, and the memory hierarchy.</p>
+    </div>
+
+    <div class="glass project reveal">
+      <div class="project-top">
+        <div>
+          <div class="project-tag">Prof. Acushla Saraswat · IIIT Delhi</div>
+          <h3>Linear Algebra (MTH1000)</h3>
+        </div>
+        <div class="project-meta">Aug – Dec 2022</div>
+      </div>
+      <p class="desc">First-year mathematics course covering vector spaces, matrix algebra, eigenvalues and eigenvectors, and linear transformations, with applications to engineering problems.</p>
     </div>
   </section>
 
@@ -872,7 +943,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
   <div class="wrap">
     <div>© <span id="year"></span> Jai Mangal · New Delhi, India</div>
     <div class="fmono">Built &amp; hosted on GitHub Pages</div>
-    <div class="fmono" style="margin-top:10px; opacity:.75;">Section photography via Wikimedia Commons — NASA, U.S. Navy, U.S. Marine Corps &amp; public domain sources; tower photo © Yvesmayrand (CC BY-SA 3.0); spectrum analyser photo © Dave Clausen (CC BY 2.0).</div>
+    <div class="fmono" style="margin-top:10px; opacity:.75;">Section photography via Wikimedia Commons — NASA, U.S. Navy, U.S. Marine Corps &amp; public domain sources; spectrum analyser photo © Dave Clausen (CC BY 2.0).</div>
   </div>
 </footer>
 
@@ -914,6 +985,7 @@ const sectionTheme = {
   about:       {bg:'#eef8fa', o1:'rgba(14,116,144,.20)',  o2:'rgba(36,82,232,.15)'},
   research:    {bg:'#f4f0fd', o1:'rgba(109,40,217,.20)',  o2:'rgba(14,116,144,.14)'},
   experience:  {bg:'#eff4fd', o1:'rgba(36,82,232,.20)',   o2:'rgba(16,185,129,.15)'},
+  teaching:    {bg:'#eefaf3', o1:'rgba(5,150,105,.20)',   o2:'rgba(36,82,232,.14)'},
   publications:{bg:'#edf7f9', o1:'rgba(14,116,144,.20)',  o2:'rgba(109,40,217,.15)'},
   awards:      {bg:'#fbf5e9', o1:'rgba(180,83,9,.18)',    o2:'rgba(36,82,232,.13)'},
   contact:     {bg:'#f5f1fd', o1:'rgba(109,40,217,.22)',  o2:'rgba(14,116,144,.16)'}
