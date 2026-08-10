@@ -108,11 +108,6 @@ body{background-color:var(--bg); transition:background-color 1.4s cubic-bezier(.
 }
 .scene .scene-tint{position:absolute; inset:0; background:var(--scene-c, rgba(36,82,232,.35));}
 .scene .scene-fade{position:absolute; inset:0; background:linear-gradient(100deg, var(--bg) 0%, transparent 40%);}
-.scene .scene-cap{
-  position:absolute; left:0; right:0; bottom:0; padding:14px 18px;
-  font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:#fff;
-  background:linear-gradient(0deg, rgba(10,14,24,.55), transparent);
-}
 @media (max-width:900px){ .scene{opacity:0 !important;} } /* keep mobile clean & fast */
 
 /* ===== SCROLL PROGRESS ===== */
@@ -182,7 +177,7 @@ h1.hero-title .grad{
   animation:gradShift 6s ease-in-out infinite;
 }
 @keyframes gradShift{0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;}}
-.hero-sub{margin-top:22px; font-size:17.5px; color:var(--text-dim); max-width:560px;}
+.hero-sub{margin-top:22px; font-size:17.5px; color:var(--text-dim); max-width:560px; text-align:justify;}
 .hero-cta{display:flex; gap:12px; margin-top:34px; flex-wrap:wrap;}
 
 .hero-photo-wrap{position:relative; display:flex; justify-content:center; align-items:center;}
@@ -262,7 +257,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 
 /* ===== ABOUT ===== */
 .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
-.about-grid p{color:var(--text-dim); font-size:17px; margin-bottom:16px;}
+.about-grid p{color:var(--text-dim); font-size:17px; margin-bottom:16px; text-align:justify;}
 .about-grid p strong{color:var(--text); font-weight:600;}
 .chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:18px;}
 .chip{
@@ -298,7 +293,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .project-tag{font-family:var(--mono); font-size:11.5px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px;}
 .project h3{font-size:21px; font-weight:600; margin-bottom:12px; font-family:var(--disp);}
 .project-meta{font-family:var(--mono); font-size:12px; color:var(--text-dim); white-space:nowrap; padding:4px 10px; border:1px solid var(--border); border-radius:6px;}
-.project p.desc{color:var(--text-dim); font-size:16px; margin:0 0 18px; line-height:1.7;}
+.project p.desc{color:var(--text-dim); font-size:16px; margin:0 0 18px; line-height:1.7; text-align:justify;}
 .project-links{display:flex; gap:16px; margin-top:18px; font-size:13.5px; font-weight:600; flex-wrap:wrap;}
 .project-links a{color:var(--accent-2); display:inline-flex; align-items:center; gap:5px;}
 .project-links a:hover{text-decoration:underline;}
@@ -378,13 +373,15 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .contact-box{
   position:relative; border-radius:28px; padding:64px 40px; text-align:center; overflow:hidden;
   border:1px solid var(--border-strong);
+  background:rgba(255,255,255,.82);
+  box-shadow:0 2px 14px -6px rgba(13,17,23,.14);
+}
+.contact-box::before{
+  content:''; position:absolute; inset:0; z-index:-1;
   background:radial-gradient(ellipse at 50% 0%, var(--accent-soft), transparent 70%);
 }
 .contact-box h2{margin-bottom:14px;}
 .contact-links{display:flex; justify-content:center; gap:14px; margin-top:30px; flex-wrap:wrap;}
-
-footer{border-top:1px solid var(--border); padding:32px 0; text-align:center; color:var(--text-dimmer); font-size:13px; position:relative; z-index:2;}
-footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
 
 /* back to top */
 #toTop{
@@ -422,56 +419,48 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
   <div class="scene active" id="scene-hero" style="--scene-c:rgba(36,82,232,.36)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_maritime_antenna_is_tested_with_compact_range_equipment_in_the_specialized_antenna_anechoic_chamber_at_the_new_Surface_Sensors_and_Combat_Systems_Facility_at_Naval_Surface_Warfare.jpg?width=1100" alt="" loading="eager">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">Antenna anechoic chamber · compact-range testbed</div>
   </div>
 
   <!-- ABOUT: C-band radar dish antenna (NASA, public domain) -->
   <div class="scene" id="scene-about" style="--scene-c:rgba(14,116,144,.36)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/C-band_Radar-dish_Antenna.jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">C-band radar dish · NASA Kennedy Space Center</div>
   </div>
 
   <!-- RESEARCH: NASA RadPC FPGA hardware prototype (NASA, public domain) -->
   <div class="scene" id="scene-research" style="--scene-c:rgba(109,40,217,.36)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/NASA_to_Test_Solution_for_Radiation-Tolerant_Computing_in_Space_(FPGA_Board_Rev4_10-18-2021).jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">FPGA hardware prototype · NASA RadPC board</div>
   </div>
 
   <!-- EXPERIENCE: CYGNSS satellite (NASA, public domain) -->
   <div class="scene" id="scene-experience" style="--scene-c:rgba(16,129,86,.34)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cygnss-16_NASA_satellite.jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">CYGNSS satellite · NASA GNSS-reflectometry</div>
   </div>
 
   <!-- TEACHING: empty university lecture hall (Theonlysilentbob, CC BY-SA 3.0) -->
   <div class="scene" id="scene-teaching" style="--scene-c:rgba(5,150,105,.36)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Curtis Lecture Halls interior view2 empty class.jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">Lecture hall · graduate teaching</div>
   </div>
 
   <!-- PUBLICATIONS: PCB macro close-up (Tobias Hanf, CC BY-SA 3.0) -->
   <div class="scene" id="scene-publications" style="--scene-c:rgba(14,116,144,.34)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit Board (260854457).jpeg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">RF/mixed-signal PCB · circuit detail</div>
   </div>
 
   <!-- AWARDS: AN/TPS-59 phased-array radar (U.S. Marine Corps, public domain) -->
   <div class="scene" id="scene-awards" style="--scene-c:rgba(180,83,9,.34)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phased_array_radar_AN_TPS-59.jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">AN/TPS-59 phased-array radar</div>
   </div>
 
   <!-- CONTACT: digital storage oscilloscope, live waveform (Ordercrazy, CC0) -->
   <div class="scene" id="scene-contact" style="--scene-c:rgba(109,40,217,.36)">
     <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hameg_Oscilloscope_HMO3004_Series.jpg?width=1100" alt="" loading="lazy">
     <div class="scene-tint"></div><div class="scene-fade"></div>
-    <div class="scene-cap">Digital storage oscilloscope · signal front-end</div>
   </div>
 </div>
 
@@ -491,7 +480,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <a href="#contact">Contact</a>
     </div>
     <div class="navright">
-      <a class="btn primary" href="Jai_Resume_PhD.pdf" download>↓ Résumé</a>
+      <a class="btn primary" href="Jai_Resume_PhD.pdf" download>↓ Resume</a>
     </div>
   </nav>
 </header>
@@ -503,7 +492,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <div>
         <span class="eyebrow reveal show"><span class="pulse-dot"></span> OPEN TO RF DESIGN &amp; ANTENNA ROLES</span>
         <h1 class="hero-title reveal show">Engineering the <span class="grad">RF layer</span> of what flies, senses &amp; connects.</h1>
-        <p class="hero-sub reveal show" style="transition-delay:.1s">Ph.D. researcher at IIIT Delhi building millimeter-wave RFSoC transceivers for Integrated Sensing &amp; Communication — RF front-end and antenna design, FPGA-accelerated signal processing, validated over-the-air on real hardware for aerospace &amp; defence applications.</p>
+        <p class="hero-sub reveal show" style="transition-delay:.1s">Ph.D. researcher at IIIT Delhi, building millimeter-wave RFSoC transceivers for Integrated Sensing &amp; Communication. I work across RF front-end and antenna design, FPGA-accelerated signal processing, and over-the-air validation on real hardware for aerospace and defence applications.</p>
         <div class="hero-cta reveal show" style="transition-delay:.18s">
           <a class="btn primary" href="#research">See the research →</a>
           <a class="btn" href="https://scholar.google.com/citations?user=LXbZNdgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
@@ -518,7 +507,6 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
           <div class="hero-photo">
             <img src="profile.jpg" alt="Jai Mangal">
           </div>
-          <div class="hero-badge mono">📡 FR2/FR3 &middot; ISAC</div>
         </div>
       </div>
     </div>
@@ -541,9 +529,9 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
     </div>
     <div class="about-grid">
       <div>
-        <p>I'm a Ph.D. scholar at <strong>IIIT Delhi</strong>, working at the Algorithm to Architecture (A2A) Lab on <strong>millimeter-wave Software Defined Radio for Integrated Sensing and Communication (ISAC)</strong> — building the RF front-end, antenna, and FPGA signal-processing chain for radios that sense and communicate at the same time.</p>
-        <p>My background spans <strong>RF front-end and antenna design</strong> (Ansys HFSS, CST Studio Suite, Keysight ADS, Altium Designer), <strong>RFSoC/FPGA hardware integration</strong> (Xilinx Zynq UltraScale+, Vivado, Vitis), and <strong>real-time communication and radar signal processing</strong> (MATLAB/Simulink, Python, GNU Radio). I've authored 10+ antenna design publications — UWB, WLAN, GPS, and 5G millimeter-wave patch and MIMO antennas — and delivered multiple defence-funded RF hardware projects, validated over-the-air.</p>
-        <p>I'm currently a <strong>Visiting Research Scholar at Florida International University's RF, Analog &amp; Digital (RAND) Circuits Lab</strong>, building an FR2/FR3 millimeter-wave testbed under Prof. Arjuna Madanayake.</p>
+        <p>I'm a Ph.D. scholar at IIIT Delhi, working at the Algorithm to Architecture (A2A) Lab on millimeter-wave Software Defined Radio for Integrated Sensing and Communication (ISAC). My work covers the RF front-end, antenna, and FPGA signal-processing chain for radios that sense and communicate at the same time.</p>
+        <p>My background spans RF front-end and antenna design (Ansys HFSS, CST Studio Suite, Keysight ADS, Altium Designer), RFSoC/FPGA hardware integration (Xilinx Zynq UltraScale+, Vivado, Vitis), and real-time communication and radar signal processing (MATLAB/Simulink, Python, GNU Radio). I've authored 10+ antenna design publications, spanning UWB, WLAN, GPS, and 5G millimeter-wave patch and MIMO antennas, and delivered multiple defence-funded RF hardware projects validated over-the-air.</p>
+        <p>I'm currently a Visiting Research Scholar at Florida International University's RF, Analog &amp; Digital (RAND) Circuits Lab, building an FR2/FR3 millimeter-wave testbed under Prof. Arjuna Madanayake.</p>
         <div class="chips">
           <span class="chip">RF Front-End Design</span>
           <span class="chip">Antenna &amp; EM Design</span>
@@ -555,7 +543,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       </div>
       <div class="glass side-card">
         <h4>Quick Facts</h4>
-        <div class="side-row"><span>Based in</span><span>New Delhi, India</span></div>
+        <div class="side-row"><span>Location</span><span>New Delhi, India</span></div>
         <div class="side-row"><span>PhD</span><span>ECE, IIIT Delhi ('22–'26)</span></div>
         <div class="side-row"><span>B.Tech</span><span>VIT Bhopal ('18–'22)</span></div>
         <div class="side-row"><span>CGPA (B.Tech)</span><span>9.02/10 — Gold Medalist</span></div>
@@ -568,8 +556,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <div class="glass interest-card reveal"><span class="interest-icon">📡</span><h4>ISAC Hardware</h4><p>Development of hardware testbeds for Integrated Sensing &amp; Communication.</p></div>
       <div class="glass interest-card reveal" style="transition-delay:.06s"><span class="interest-icon">⚡</span><h4>Edge Computing</h4><p>Edge computing for wireless communication and radar systems.</p></div>
       <div class="glass interest-card reveal" style="transition-delay:.12s"><span class="interest-icon">🛰️</span><h4>mmWave Front-Ends</h4><p>Analog front-end design for millimeter FR2 and FR3 wave radios.</p></div>
-      <div class="glass interest-card reveal" style="transition-delay:.18s"><span class="interest-icon">📶</span><h4>Antenna Design</h4><p>Miniaturized antenna design for sub-6 GHz and millimeter-wave bands.</p></div>
-    </div>
+      <div class="glass interest-card reveal" style="transition-delay:.18s"><span class="interest-icon">📶</span><h4>Antenna Design</h4><p>Miniaturized antenna design for sub-6 GHz and millimeter-wave bands.</p></div>    </div>
   </section>
 
   <!-- ================= RESEARCH / PROJECTS ================= -->
@@ -605,7 +592,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
         </div>
         <div class="project-meta">2026</div>
       </div>
-      <p class="desc">Built and validated an RFSoC-based IEEE 802.11ad wireless testbed, over-the-air, for defence-relevant sensing applications — FPGA-accelerated joint radar-communication signal processing at millimeter-wave frequencies. Presented at IEEE MTT-S IMS RFSA 2026, and an earlier version won <strong>Best Demo Paper</strong> at COMSNETS 2025 and 2026.</p>
+      <p class="desc">Built and validated an RFSoC-based IEEE 802.11ad wireless testbed, over-the-air, for defence-relevant sensing applications — FPGA-accelerated joint radar-communication signal processing at millimeter-wave frequencies. Presented at IEEE MTT-S IMS RFSA 2026, and an earlier version won Best Demo Paper at COMSNETS 2025 and 2026.</p>
       <div class="chips">
         <span class="chip">IEEE 802.11ad</span><span class="chip">FPGA Acceleration</span><span class="chip">Range/Velocity Estimation</span><span class="chip">Over-the-Air Testbed</span>
       </div>
@@ -623,7 +610,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
         </div>
         <div class="project-meta">Jun 2026 — Present</div>
       </div>
-      <p class="desc">As a Visiting Research Scholar under Prof. Arjuna Madanayake, building a millimeter-wave hardware testbed spanning FR2 and FR3 bands — integrating the RF front-end and antenna hardware with FPGA-based real-time processing, then validating performance over-the-air in a real radio environment.</p>
+      <p class="desc">As a Visiting Research Scholar under Prof. Arjuna Madanayake, building a millimeter-wave hardware testbed spanning FR2 and FR3 bands. The work integrates the RF front-end and antenna hardware with FPGA-based real-time processing, then validates performance over-the-air in a real radio environment.</p>
       <div class="chips">
         <span class="chip">RF Front-End</span><span class="chip">Antenna Integration</span><span class="chip">FPGA Real-Time Processing</span>
       </div>
@@ -637,7 +624,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
         </div>
         <div class="project-meta">2020 — 2024</div>
       </div>
-      <p class="desc">Designed and published a series of antennas addressing miniaturization and multi-band coverage: a low-cost flower-shaped UWB antenna (<em>Prog. Electromagn. Res. B</em>, 2022), a compact 5G millimeter-wave patch antenna for the n-260 band, two-port and three-port MIMO antennas, switchable WiFi/WiMAX/WLAN/UWB antennas, and a miniaturized GPS patch antenna — each simulated in HFSS/CST and validated against measurement.</p>
+      <p class="desc">Designed and published a series of antennas addressing miniaturization and multi-band coverage: a low-cost flower-shaped UWB antenna (<em>Prog. Electromagn. Res. B</em>, 2022), a compact 5G millimeter-wave patch antenna for the n-260 band, two-port and three-port MIMO antennas, switchable WiFi/WiMAX/WLAN/UWB antennas, and a miniaturized GPS patch antenna, each simulated in HFSS/CST and validated against measurement.</p>
       <div class="chips">
         <span class="chip">Ansys HFSS</span><span class="chip">CST Studio Suite</span><span class="chip">Antenna Miniaturization</span><span class="chip">MIMO</span>
       </div>
@@ -688,7 +675,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
           </div>
           <div class="tl-item">
             <div class="tl-head"><h4>B.Tech, Electronics &amp; Communication Engineering</h4><span class="tl-date">2018 – 2022</span></div>
-            <div class="tl-org">VIT Bhopal University · CGPA 9.02/10 — <strong>Gold Medalist</strong>, ranked 1st in department</div>
+            <div class="tl-org">VIT Bhopal University · CGPA 9.02/10, Gold Medalist, ranked 1st in department</div>
           </div>
         </div>
       </div>
@@ -698,8 +685,7 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
       <div>
         <div class="subhead">Graduate Teaching Assistantship — IIIT Delhi</div>
         <div class="glass" style="padding:20px 24px;">
-          <p class="desc" style="margin:0 0 14px;">Seven semesters as Teaching Assistant across six courses spanning digital logic, FPGA design, radar systems, circuit theory, computer architecture, and mathematics — for Dr. Sumit Darak, Dr. Shobha Sundar Ram, Dr. Tammam Tillo, and Dr. Acushla Saraswat.</p>
-          <a href="#teaching" style="font-size:14px;">View full teaching portfolio ↓</a>
+          <p class="desc" style="margin:0;">Seven semesters as Teaching Assistant across six courses spanning digital logic, FPGA design, radar systems, circuit theory, computer architecture, and mathematics, for Dr. Sumit Darak, Dr. Shobha Sundar Ram, Dr. Tammam Tillo, and Dr. Acushla Saraswat.</p>
         </div>
       </div>
       <div>
@@ -949,25 +935,15 @@ footer .fmono{font-family:var(--mono); font-size:11.5px; margin-top:6px;}
         <a class="btn primary" href="mailto:jaim@iiitd.ac.in">✉ jaim@iiitd.ac.in</a>
         <a class="btn" href="https://www.linkedin.com/in/jaimangal/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn" href="https://scholar.google.com/citations?user=LXbZNdgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <a class="btn" href="Jai_Resume_PhD.pdf" download>↓ Download Résumé</a>
+        <a class="btn" href="Jai_Resume_PhD.pdf" download>↓ Download Resume</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>© <span id="year"></span> Jai Mangal · New Delhi, India</div>
-    <div class="fmono">Built &amp; hosted on GitHub Pages</div>
-    <div class="fmono" style="margin-top:10px; opacity:.75;">Section photography via Wikimedia Commons — NASA, U.S. Navy, U.S. Marine Corps &amp; public domain sources; circuit board photo © Tobias Hanf (CC BY-SA 3.0); lecture hall photo © Theonlysilentbob (CC BY-SA 3.0).</div>
-  </div>
-</footer>
-
 <button id="toTop" title="Back to top">↑</button>
 
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
-
 /* ---------- LIGHT THEME ONLY ---------- */
 const root = document.documentElement;
 root.setAttribute('data-theme', 'light');
