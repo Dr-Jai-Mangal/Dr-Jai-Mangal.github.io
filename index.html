@@ -254,7 +254,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 .awards-grid .award-card:nth-child(5){transition-delay:.14s;} .awards-grid .award-card:nth-child(6){transition-delay:.17s;}
 .awards-grid .award-card:nth-child(7){transition-delay:.20s;} .awards-grid .award-card:nth-child(8){transition-delay:.23s;}
 .awards-grid .award-card:nth-child(9){transition-delay:.26s;} .awards-grid .award-card:nth-child(10){transition-delay:.29s;}
-.awards-grid .award-card:nth-child(11){transition-delay:.32s;}
+.awards-grid .award-card:nth-child(11){transition-delay:.32s;} .awards-grid .award-card:nth-child(n+12){transition-delay:.35s;}
 
 /* ===== ABOUT ===== */
 .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:start;}
@@ -528,10 +528,10 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
 
     <div class="wrap">
       <div class="stats reveal">
-        <div class="stat"><div class="num"><span class="accent" data-count="16">0</span></div><div class="lbl">peer-reviewed publications</div></div>
+        <div class="stat"><div class="num"><span class="accent" data-count="20">0</span></div><div class="lbl">peer-reviewed publications</div></div>
         <div class="stat"><div class="num"><span class="accent" data-count="2">0</span></div><div class="lbl">funded RF hardware testbeds</div></div>
         <div class="stat"><div class="num">₹<span class="accent" data-count="8.65">0</span>L</div><div class="lbl">research grant funding</div></div>
-        <div class="stat"><div class="num"><span class="accent" data-count="11">0</span></div><div class="lbl">honors &amp; awards</div></div>
+        <div class="stat"><div class="num"><span class="accent" data-count="17">0</span></div><div class="lbl">honors &amp; awards</div></div>
       </div>
     </div>
   </section>
@@ -546,12 +546,12 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
       <div>
         <p>I'm a Ph.D. scholar at IIIT Delhi, working at the Algorithm to Architecture (A2A) Lab on millimeter-wave Software Defined Radio for Integrated Sensing and Communication (ISAC). My work covers the RF front-end, antenna, and FPGA signal-processing chain for radios that sense and communicate at the same time.</p>
         <p>My background spans RF front-end and antenna design (Ansys HFSS, CST Studio Suite, Keysight ADS, Altium Designer), RFSoC/FPGA hardware integration (Xilinx Zynq UltraScale+, Vivado, Vitis), and real-time communication and radar signal processing (MATLAB/Simulink, Python, GNU Radio). I've authored 10+ antenna design publications, spanning UWB, WLAN, GPS, and 5G millimeter-wave patch and MIMO antennas, and delivered multiple defence-funded RF hardware projects validated over-the-air.</p>
-        <p>I'm currently a Visiting Research Scholar at Florida International University's RF, Analog &amp; Digital (RAND) Circuits Lab, building an FR2/FR3 millimeter-wave testbed under Prof. Arjuna Madanayake.</p>
+        <p>From June to November 2026, I was a Visiting Research Scholar at Florida International University's RF, Analog &amp; Digital (RAND) Circuits Lab, working on an FR2/FR3 ISAC testbed under Prof. Arjuna Madanayake.</p>
         <div class="chips">
           <span class="chip">RF Front-End Design</span>
           <span class="chip">Antenna &amp; EM Design</span>
           <span class="chip">RFSoC / Zynq UltraScale+</span>
-          <span class="chip">Millimeter Wave FR2/FR3</span>
+          <span class="chip">FR2 mmWave &amp; FR3</span>
           <span class="chip">Radar Signal Processing</span>
           <span class="chip">Over-the-Air Validation</span>
         </div>
@@ -559,7 +559,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
       <div class="glass side-card">
         <h4>Quick Facts</h4>
         <div class="side-row"><span>Location</span><span>New Delhi, India</span></div>
-        <div class="side-row"><span>PhD</span><span>ECE, IIIT Delhi ('22–'26)</span></div>
+        <div class="side-row"><span>PhD</span><span>ECE, IIIT Delhi ('22–'27)</span></div>
         <div class="side-row"><span>B.Tech</span><span>VIT Bhopal ('18–'22)</span></div>
         <div class="side-row"><span>CGPA (B.Tech)</span><span>9.02/10 — Gold Medalist</span></div>
         <div class="side-row"><span>Advisors</span><span>Prof. S. S. Ram, Prof. S. Darak</span></div>
@@ -570,7 +570,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
     <div class="interest-grid">
       <div class="glass interest-card reveal"><span class="interest-icon">📡</span><h4>ISAC Hardware</h4><p>Development of hardware testbeds for Integrated Sensing &amp; Communication.</p></div>
       <div class="glass interest-card reveal" style="transition-delay:.06s"><span class="interest-icon">⚡</span><h4>Edge Computing</h4><p>Edge computing for wireless communication and radar systems.</p></div>
-      <div class="glass interest-card reveal" style="transition-delay:.12s"><span class="interest-icon">🛰️</span><h4>mmWave Front-Ends</h4><p>Analog front-end design for millimeter FR2 and FR3 wave radios.</p></div>
+      <div class="glass interest-card reveal" style="transition-delay:.12s"><span class="interest-icon">🛰️</span><h4>mmWave Front-Ends</h4><p>Analog front-end design for FR2 millimeter-wave and FR3 upper mid-band radios.</p></div>
       <div class="glass interest-card reveal" style="transition-delay:.18s"><span class="interest-icon">📶</span><h4>Antenna Design</h4><p>Miniaturized antenna design for sub-6 GHz and millimeter-wave bands.</p></div>
     </div>
   </section>
@@ -589,14 +589,15 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
           <div class="project-tag">A2A Lab, IIIT Delhi · Doctoral Research</div>
           <h3>Millimeter-Wave RFSoC Transceiver for ISAC</h3>
         </div>
-        <div class="project-meta">2022 — 2026</div>
+        <div class="project-meta">2022 — Present</div>
       </div>
-      <p class="desc">Designed and prototyped a millimeter-wave RFSoC-based RF transceiver for Integrated Sensing and Communication, integrating the RF front-end and antenna hardware with FPGA-accelerated signal processing on a Xilinx Zynq UltraScale+ RFSoC. Published in <em>IEEE Aerospace &amp; Electronic Systems Magazine</em> (2025) and under review at <em>IEEE Transactions on Microwave Theory and Techniques</em>.</p>
+      <p class="desc">Designed and prototyped a millimeter-wave RFSoC-based RF transceiver for Integrated Sensing and Communication, integrating the RF front-end and antenna hardware with FPGA-accelerated signal processing on a Xilinx Zynq UltraScale+ RFSoC. Published in <em>IEEE Aerospace &amp; Electronic Systems Magazine</em> (2025) and in <em>IEEE Transactions on Microwave Theory and Techniques</em> (Early Access, 2026).</p>
       <div class="chips">
-        <span class="chip">Zynq UltraScale+ RFSoC</span><span class="chip">FR2/FR3 mmWave</span><span class="chip">Vivado / Vitis</span><span class="chip">Real-time DSP</span>
+        <span class="chip">Zynq UltraScale+ RFSoC</span><span class="chip">FR2 mmWave &amp; FR3</span><span class="chip">Vivado / Vitis</span><span class="chip">Real-time DSP</span>
       </div>
       <div class="project-links">
-        <a href="https://doi.org/10.1109/MAES.2025.3586213" target="_blank" rel="noopener">Read the paper (DOI) ↗</a>
+        <a href="https://doi.org/10.1109/TMTT.2026.3758162" target="_blank" rel="noopener">IEEE T-MTT paper ↗</a>
+        <a href="https://doi.org/10.1109/MAES.2025.3586213" target="_blank" rel="noopener">IEEE AESS Magazine paper ↗</a>
       </div>
     </div>
 
@@ -622,11 +623,11 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
       <div class="project-top">
         <div>
           <div class="project-tag">FIU RAND Circuits Lab, Miami</div>
-          <h3>FR2/FR3 Millimeter-Wave ISAC Hardware Testbed</h3>
+          <h3>FR2/FR3 ISAC Hardware Testbed</h3>
         </div>
-        <div class="project-meta">Jun 2026 — Present</div>
+        <div class="project-meta">Jun 2026 — Nov 2026</div>
       </div>
-      <p class="desc">As a Visiting Research Scholar under Prof. Arjuna Madanayake, building a millimeter-wave hardware testbed spanning FR2 and FR3 bands. The work integrates the RF front-end and antenna hardware with FPGA-based real-time processing, then validates performance over-the-air in a real radio environment.</p>
+      <p class="desc">As a Visiting Research Scholar under Prof. Arjuna Madanayake, worked on a hardware testbed spanning the FR2 millimeter-wave and FR3 bands. The work integrated the RF front-end and antenna hardware with FPGA-based real-time processing, aimed at validating performance over-the-air in a real radio environment.</p>
       <div class="chips">
         <span class="chip">RF Front-End</span><span class="chip">Antenna Integration</span><span class="chip">FPGA Real-Time Processing</span>
       </div>
@@ -662,21 +663,31 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
         <div class="timeline" id="tl1">
           <div class="tl-line-fill"></div>
           <div class="tl-item">
-            <div class="tl-head"><h4>Visiting Research Scholar</h4><span class="tl-date">Jun 2026 – Present</span></div>
+            <div class="tl-head"><h4>Visiting Research Scholar</h4><span class="tl-date">Jun 2026 – Nov 2026</span></div>
             <div class="tl-org">Florida International University · RF, Analog &amp; Digital (RAND) Circuits Lab, Miami, FL</div>
             <ul>
-              <li>Designing an ISAC hardware testbed across millimeter-wave FR2 and FR3 bands.</li>
-              <li>Implementing the RF front-end and real-time signal chain for over-the-air joint radar-communication experiments, including range and velocity estimation.</li>
+              <li>Worked on an ISAC hardware testbed across the FR2 millimeter-wave and FR3 bands.</li>
+              <li>Worked on the RF front-end and real-time signal chain for over-the-air joint radar-communication experiments, including range and velocity estimation.</li>
             </ul>
           </div>
           <div class="tl-item">
-            <div class="tl-head"><h4>Doctoral Researcher</h4><span class="tl-date">2022 – 2026</span></div>
+            <div class="tl-head"><h4>Doctoral Researcher</h4><span class="tl-date">2022 – Present</span></div>
             <div class="tl-org">Algorithm to Architecture (A2A) Lab, IIIT Delhi</div>
             <ul>
               <li>Designed and prototyped a millimeter-wave RFSoC transceiver, integrating RF front-end and antenna hardware with FPGA-accelerated signal processing.</li>
               <li>Built and validated an RFSoC-based IEEE 802.11ad wireless testbed over-the-air for defence-relevant sensing.</li>
               <li>Served as Principal Investigator on a DSIR-funded RF hardware project and Co-PI on a millimeter-wave radio development grant — ₹8.65L combined funding across two testbeds.</li>
             </ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>Research Intern</h4><span class="tl-date">Jun – Jul 2025</span></div>
+            <div class="tl-org">TCS Research, Bangalore</div>
+            <ul><li>Hardware testbed design for WiFi based sensing.</li></ul>
+          </div>
+          <div class="tl-item">
+            <div class="tl-head"><h4>Leadership &amp; Service</h4><span class="tl-date">Mar 2026 – Present</span></div>
+            <div class="tl-org">IEEE and conference community</div>
+            <ul><li>Chapter Chair, IEEE MTT-S Student Branch Chapter, IIIT Delhi, since March 2026.</li><li>Reviewer for IEEE Transactions on Mobile Computing, IEEE IATMSI 2024 and NCC 2025; TPC member, IEEE ANTS 2025.</li></ul>
           </div>
         </div>
       </div>
@@ -685,7 +696,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
         <div class="timeline" id="tl2">
           <div class="tl-line-fill"></div>
           <div class="tl-item">
-            <div class="tl-head"><h4>Ph.D., Electronics &amp; Communication Engineering</h4><span class="tl-date">2022 – 2026</span></div>
+            <div class="tl-head"><h4>Ph.D., Electronics &amp; Communication Engineering</h4><span class="tl-date">2022 – 2027 (expected)</span></div>
             <div class="tl-org">IIIT Delhi · CGPA 8.54/10</div>
             <ul><li>Thesis: Millimeter Wave Software Defined Radio for ISAC Transceiver</li></ul>
           </div>
@@ -795,12 +806,17 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
   <section id="publications" class="wrap reveal">
     <div class="section-head">
       <div class="kicker">Publications</div>
-      <h2>16 peer-reviewed publications</h2>
-      <p class="section-sub">2 journals · 14 conferences · full list also on <a href="https://scholar.google.com/citations?user=FF9zHJsAAAAJ&hl=en" style="color:var(--accent)" target="_blank" rel="noopener">Jai Mangal on Google Scholar</a>.</p>
+      <h2>20 peer-reviewed publications</h2>
+      <p class="section-sub">4 journals · 16 conferences · 3 more accepted · full list also on <a href="https://scholar.google.com/citations?user=FF9zHJsAAAAJ&hl=en" style="color:var(--accent)" target="_blank" rel="noopener">Jai Mangal on Google Scholar</a>.</p>
     </div>
 
     <div class="pub-group">
       <h4>Journals</h4>
+      <div class="pub">
+        <div class="year mono">2026</div>
+        <div><div class="title">Prototype and Real-Time Over-the-Air Evaluation of Millimeter-Wave Integrated Sensing and Communication Transceiver at Edge</div>
+        <div class="venue"><strong>J. Mangal</strong>, A. Choudhary, Ahilan R, S. Darak, U. Tripathi, S. S. Ram · IEEE Transactions on Microwave Theory and Techniques, Early Access, pp. 1–17 <a class="doi" href="https://doi.org/10.1109/TMTT.2026.3758162" target="_blank" rel="noopener">DOI ↗</a></div></div>
+      </div>
       <div class="pub">
         <div class="year mono">2026</div>
         <div><div class="title">Adaptive High-Speed Radar Signal Processing Architecture for 3-D Localization of Multiple Targets on System on Chip</div>
@@ -809,7 +825,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
       <div class="pub">
         <div class="year mono">2025</div>
         <div><div class="title">Millimeter Wave Frontend for Integrated Sensing and Communication System Transceiver on Edge</div>
-        <div class="venue"><strong>J. Mangal</strong>, K. Joshi, K. N. Reddy, S. Jain, S. S. Ram, S. J. Darak · IEEE Aerospace and Electronic Systems Magazine, pp. 1–12 <a class="doi" href="https://doi.org/10.1109/MAES.2025.3586213" target="_blank" rel="noopener">DOI ↗</a></div></div>
+        <div class="venue"><strong>J. Mangal</strong>, K. Joshi, K. N. Reddy, S. Jain, S. S. Ram, S. J. Darak · IEEE Aerospace and Electronic Systems Magazine, vol. 40, no. 12, pp. 36–54 <a class="doi" href="https://doi.org/10.1109/MAES.2025.3586213" target="_blank" rel="noopener">DOI ↗</a></div></div>
       </div>
       <div class="pub">
         <div class="year mono">2022</div>
@@ -819,11 +835,21 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
     </div>
 
     <div class="pub-group">
-      <h4>Under Review</h4>
+      <h4>Accepted, to appear</h4>
       <div class="pub">
-        <div class="year mono">—</div>
-        <div><div class="title">Prototype and Real-Time Over-The-Air Evaluation of Millimeter Wave Integrated Sensing and Communication Transceiver at Edge</div>
-        <div class="venue"><strong>J. Mangal</strong>, A. Choudhary, S. J. Darak, S. S. Ram, U. Choudhary · IEEE Transactions on Microwave Theory and Techniques (under review)</div></div>
+        <div class="year mono">2027</div>
+        <div><div class="title">RFSoC-Based Asynchronous Receiver Architecture for High-Resolution Passive Sensing Using Time Difference-of-Arrival Estimation</div>
+        <div class="venue"><strong>J. Mangal</strong>, U. Tripathi, H. Shah, S. Darak, S. S. Ram · International Conference on VLSI Design and Embedded Systems (VLSID) 2027</div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2027</div>
+        <div><div class="title">Demo: RFSoC-Based Over-the-Air Real-Time Reconfigurable Wideband Sensing at Sub-6 GHz</div>
+        <div class="venue"><strong>J. Mangal</strong>, H. Shah, S. J. Darak, S. S. Ram · COMSNETS 2027, Demos and Exhibits</div></div>
+      </div>
+      <div class="pub">
+        <div class="year mono">2027</div>
+        <div><div class="title">Experimental and Simulation-Based Radar and Communication Wireless Channel Characterization at 28 GHz Using a Phased-Array Transceiver</div>
+        <div class="venue"><strong>J. Mangal</strong>, S. J. Darak, S. S. Ram · COMSNETS 2027, Graduate Forum</div></div>
       </div>
     </div>
 
@@ -837,7 +863,7 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
       <div class="pub">
         <div class="year mono">2026</div>
         <div><div class="title">High Resolution Range Estimation Using Millimeter Wave ISAC on RFSoC</div>
-        <div class="venue"><strong>J. Mangal</strong>, A. Choudhary, S. J. Darak, S. S. Ram · COMSNETS, Bangalore, pp. 1362–1364 <a class="doi" href="https://doi.org/10.1109/COMSNETS63942.2025.10885553" target="_blank" rel="noopener">DOI ↗</a> <span class="award">Best Demo Paper</span></div></div>
+        <div class="venue"><strong>J. Mangal</strong>, A. Choudhary, S. J. Darak, S. S. Ram · COMSNETS, Bangalore, pp. 1270–1272 <a class="doi" href="https://doi.org/10.1109/COMSNETS67989.2026.11418233" target="_blank" rel="noopener">DOI ↗</a> <span class="award">Best Demo Paper</span></div></div>
       </div>
       <div class="pub">
         <div class="year mono">2025</div>
@@ -919,6 +945,12 @@ h2{font-size:clamp(26px,3.4vw,36px); font-weight:700;}
       <h2>Honors &amp; awards</h2>
     </div>
     <div class="awards-grid">
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>IEEE AESS Magazine Student Highlight (selected author)</span><span class="y">2026</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>VLSID 2027 Fellowship</span><span class="y">2026</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>IEEE MAPCON 2026 Ph.D. Student Initiative</span><span class="y">2026</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>IIITD Teaching Assistant Award</span><span class="y">2026</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>Outbound Research Fellowship, FIU</span><span class="y">2026</span></div>
+      <div class="glass award-card reveal"><span><span class="trophy">🏆</span>COMSNETS 2027 Travel Grant</span><span class="y">2026</span></div>
       <div class="glass award-card reveal"><span><span class="trophy">🏆</span>IEEE MTT-S Chapter Chair Travel Grant</span><span class="y">2026</span></div>
       <div class="glass award-card reveal"><span><span class="trophy">🏆</span>COMSNETS Best Demo Paper Award</span><span class="y">2026</span></div>
       <div class="glass award-card reveal"><span><span class="trophy">🏆</span>COMSNETS Best Demo Paper Award</span><span class="y">2025</span></div>
